@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leveny Spa · Estética e Bem-estar em Mogi das Cruzes</title>
+<meta name="description" content="Leveny Spa: estética facial e corporal, enzimoterapia sem agulhas e rituais de spa em Mogi das Cruzes. Monte seu ritual e agende pelo WhatsApp.">
+<meta name="robots" content="noindex, nofollow"><!-- prévia: tirar quando for o site oficial -->
+<meta name="theme-color" content="#140B09">
+<meta property="og:title" content="Leveny Spa · Um tempo só seu">
+<meta property="og:description" content="Estética facial e corporal, enzimoterapia e rituais de spa. Monte seu ritual online.">
+<meta property="og:image" content="img/logo-claro.jpg">
+<link rel="icon" href="img/logo-claro.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noite:#140B09; --noite2:#21140F; --ink:#FBEFE8; --muted:#C9A99A;
+    --rose:#D49577; --rose-l:#F0C2AB; --rose-d:#A0624B; --champ:#F6DDCF;
+    --blush:#F8EEE9; --creme:#FCF7F3; --cacau:#4A2C23; --cacau-l:#7E5B4F;
+    --linha:rgba(240,194,171,.24); --linha-c:rgba(160,98,75,.18);
+    --ouro:linear-gradient(135deg,#F6CDB6 0%,#D49577 38%,#A0624B 62%,#E9B59C 100%);
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Montserrat',system-ui,sans-serif; --script:'Pinyon Script',cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{background:var(--noite);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  #gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+  .sem3d #gl{display:none}
+  .sem3d body,.sem3d .cenas{background:radial-gradient(ellipse at 70% 40%,#4a2a20 0%,#140B09 60%)}
+
+  /* ---------- carregando ---------- */
+  #carregando{position:fixed;inset:0;z-index:60;background:#0d0706;display:grid;place-items:center;transition:opacity 1s ease,visibility 1s}
+  #carregando.ok{opacity:0;visibility:hidden}
+  #carregando img{width:210px;mix-blend-mode:screen;animation:respira 2.4s ease-in-out infinite}
+  #carregando .barra{width:180px;height:1px;background:rgba(255,255,255,.08);margin:22px auto 0;overflow:hidden}
+  #carregando .barra i{display:block;height:100%;width:35%;background:linear-gradient(90deg,transparent,var(--rose-l),transparent);animation:varre 1.3s linear infinite}
+  @keyframes varre{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+  @keyframes respira{0%,100%{opacity:.75;transform:scale(.98)}50%{opacity:1;transform:scale(1)}}
+
+  /* ---------- topo ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;transition:background .4s,padding .4s,box-shadow .4s}
+  header.rolou{background:rgba(20,11,9,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 4vw;box-shadow:0 1px 0 var(--linha)}
+  header.claro{background:rgba(252,247,243,.82);box-shadow:0 1px 0 var(--linha-c);color:var(--cacau)}
+  .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .marca .m{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--linha)}
+  .marca .m img{width:100%;height:100%;object-fit:cover;transform:scale(1.55) translateY(6%);mix-blend-mode:screen}
+  .marca b{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.06em;line-height:1}
+  .marca small{display:block;font-size:8.5px;letter-spacing:.32em;text-transform:uppercase;opacity:.7;margin-top:3px}
+  nav.menu{display:flex;gap:4px;padding:5px;border:1px solid var(--linha);border-radius:999px;background:rgba(20,11,9,.35);backdrop-filter:blur(12px)}
+  header.claro nav.menu{background:rgba(255,255,255,.5);border-color:var(--linha-c)}
+  nav.menu a{white-space:nowrap;text-decoration:none;font-size:12.5px;letter-spacing:.04em;padding:8px 15px;border-radius:999px;opacity:.8;transition:.25s}
+  nav.menu a:hover{opacity:1;background:rgba(212,149,119,.18)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font-family:var(--sans);font-weight:500;font-size:13.5px;letter-spacing:.04em;text-decoration:none;color:#2a160f;background:var(--ouro);background-size:180% 180%;border:0;cursor:pointer;box-shadow:0 10px 30px -10px rgba(212,149,119,.7),inset 0 0 0 1px rgba(255,255,255,.35);transition:transform .25s,box-shadow .25s,background-position .6s}
+  .btn:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 16px 40px -10px rgba(212,149,119,.9),inset 0 0 0 1px rgba(255,255,255,.5)}
+  .btn.vazado{background:rgba(20,11,9,.35);color:var(--ink);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--linha)}
+  .btn.vazado:hover{box-shadow:inset 0 0 0 1px var(--rose-l)}
+  .btn.peq{padding:10px 18px;font-size:12.5px}
+  .btn svg{width:18px;height:18px;flex:none}
+  .claro-sec .btn.vazado{color:var(--cacau);background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--linha-c)}
+
+  /* ---------- cenas 3D ---------- */
+  .cenas{position:relative;z-index:2}
+  .cena{min-height:115vh;display:flex;align-items:center;padding:120px 6vw}
+  .cena[data-lado="direita"]{justify-content:flex-end}
+  .painel{position:relative;max-width:520px;opacity:0;transform:translateY(40px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .painel.ver{opacity:1;transform:none}
+  .painel::before{content:"";position:absolute;inset:-80px -120px;z-index:-1;background:radial-gradient(ellipse at center,rgba(20,11,9,.72),rgba(20,11,9,0) 70%);pointer-events:none}
+  .olho{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--rose-l);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .olho::before{content:"";width:34px;height:1px;background:var(--ouro)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.005em}
+  h1{font-size:clamp(46px,6.4vw,92px)}
+  h2{font-size:clamp(38px,4.6vw,66px)}
+  h1 em,h2 em{font-style:italic;background:var(--ouro);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+  .script{font-family:var(--script);font-weight:400;font-size:1.25em;line-height:.8}
+  .lead{font-size:16.5px;line-height:1.75;color:var(--muted);margin-top:22px;max-width:460px}
+  .lead strong{color:var(--ink);font-weight:500}
+  .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .selos{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+  .selos div{border-left:1px solid var(--linha);padding-left:14px}
+  .selos b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:var(--rose-l)}
+  .selos small{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+  .dica-rolar{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:10px;letter-spacing:.4em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .dica-rolar i{width:1px;height:44px;background:linear-gradient(var(--rose-l),transparent);animation:pinga 1.9s ease-in-out infinite}
+  @keyframes pinga{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .lista-fina{list-style:none;margin-top:26px;display:grid;gap:10px}
+  .lista-fina li{display:flex;gap:12px;align-items:baseline;font-size:14.5px;color:var(--muted)}
+  .lista-fina li::before{content:"✦";color:var(--rose);font-size:10px}
+
+  /* ---------- seções claras ---------- */
+  .claro-sec{position:relative;z-index:3;background:var(--creme);color:var(--cacau)}
+  .claro-sec .lead{color:var(--cacau-l)}
+  .claro-sec .lead strong{color:var(--cacau)}
+  .claro-sec .olho{color:var(--rose-d)}
+  .claro-sec h2 em{background:linear-gradient(135deg,#C98468,#8E523D 60%,#C98468);-webkit-background-clip:text;background-clip:text}
+  .secao{padding:120px 6vw;max-width:1320px;margin:0 auto}
+  .cabeca{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:54px}
+  .cabeca .lead{margin-top:14px}
+  .borda-topo{height:120px;background:linear-gradient(var(--noite),var(--creme));position:relative;z-index:3}
+
+  /* abas */
+  .abas{display:inline-flex;padding:5px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha-c)}
+  .abas button{font:500 13px var(--sans);letter-spacing:.06em;border:0;background:none;color:var(--cacau-l);padding:10px 20px;border-radius:999px;cursor:pointer;transition:.25s}
+  .abas button.on{background:var(--cacau);color:var(--champ)}
+
+  /* cartões dos protocolos */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+  .cartao{position:relative;border-radius:22px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 1px 0 var(--linha-c),0 20px 50px -30px rgba(74,44,35,.35);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform}
+  .cartao:hover{box-shadow:0 30px 70px -30px rgba(74,44,35,.55)}
+  .cartao .foto{aspect-ratio:4/5;overflow:hidden;background:var(--blush)}
+  .cartao .foto img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .cartao:hover .foto img{transform:scale(1.05)}
+  .cartao .txt{padding:18px 20px 22px}
+  .cartao .tipo{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-d)}
+  .cartao h3{font-size:28px;margin-top:6px}
+  .cartao p{font-size:13.5px;line-height:1.55;color:var(--cacau-l);margin-top:6px}
+  .cartao .brilho{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,240,230,.55),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:soft-light}
+  .cartao:hover .brilho{opacity:1}
+  .cartao.some{display:none}
+
+  /* janela do protocolo */
+  dialog{border:0;padding:0;border-radius:26px;max-width:min(960px,94vw);width:100%;background:var(--creme);color:var(--cacau);box-shadow:0 40px 120px rgba(0,0,0,.5);overflow:hidden}
+  dialog::backdrop{background:rgba(20,11,9,.65);backdrop-filter:blur(6px)}
+  dialog[open]{animation:abre .45s cubic-bezier(.2,.7,.2,1)}
+  @keyframes abre{from{opacity:0;transform:translateY(30px) scale(.97)}}
+  .jan{display:grid;grid-template-columns:1fr 1.05fr}
+  .jan img{width:100%;height:100%;object-fit:cover;max-height:86vh}
+  .jan .corpo{padding:44px 40px;display:flex;flex-direction:column;gap:16px;overflow:auto;max-height:86vh}
+  .jan h3{font-size:46px}
+  .jan .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:7px 13px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--linha-c);color:var(--cacau)}
+  .fechar{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);cursor:pointer;font-size:20px;color:var(--cacau);z-index:2}
+  .aviso{font-size:11.5px;color:var(--cacau-l);opacity:.8;line-height:1.5}
+
+  /* ---------- simulador "Monte seu ritual" ---------- */
+  .sim-sec{background:radial-gradient(ellipse at 15% 0%,#FBE3D7 0%,transparent 55%),radial-gradient(ellipse at 100% 100%,#F3D8CB 0%,transparent 50%),var(--blush)}
+  .sim{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:stretch;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);border-radius:32px;padding:36px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 40px 90px -50px rgba(74,44,35,.45)}
+  .passos{display:flex;gap:8px;margin-bottom:26px}
+  .passos i{height:3px;flex:1;border-radius:3px;background:var(--linha-c);transition:.5s}
+  .passos i.on{background:linear-gradient(90deg,#C98468,#E9B59C)}
+  .etapa{display:none;animation:entra .6s cubic-bezier(.2,.7,.2,1)}
+  .etapa.on{display:block}
+  @keyframes entra{from{opacity:0;transform:translateX(18px)}}
+  .etapa h3{font-size:38px;line-height:1.05}
+  .etapa .sub{font-size:14px;color:var(--cacau-l);margin:10px 0 24px;line-height:1.6}
+  .opcoes{display:grid;gap:12px}
+  .op3{grid-template-columns:repeat(3,1fr)}
+  .op{position:relative;text-align:left;border:0;cursor:pointer;background:#fff;border-radius:18px;padding:20px 18px;font:inherit;color:var(--cacau);box-shadow:inset 0 0 0 1px var(--linha-c);transition:transform .25s,box-shadow .25s}
+  .op:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--rose),0 14px 30px -18px rgba(160,98,75,.6)}
+  .op.on{box-shadow:inset 0 0 0 2px var(--rose-d),0 14px 30px -18px rgba(160,98,75,.6);background:linear-gradient(180deg,#fff,#FDF1EB)}
+  .op .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blush);margin-bottom:14px}
+  .op .ic svg{width:24px;height:24px;stroke:var(--rose-d);fill:none;stroke-width:1.4}
+  .op b{display:block;font-family:var(--serif);font-size:24px;font-weight:500}
+  .op small{font-size:12px;color:var(--cacau-l);line-height:1.45;display:block;margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chips button{font:400 13.5px var(--sans);border:0;cursor:pointer;padding:11px 16px;border-radius:999px;background:#fff;color:var(--cacau);box-shadow:inset 0 0 0 1px var(--linha-c);transition:.2s}
+  .chips button:hover{box-shadow:inset 0 0 0 1px var(--rose)}
+  .chips button.on{background:var(--cacau);color:var(--champ);box-shadow:none}
+  .rodape-etapa{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+  .voltar{border:0;background:none;font:500 13px var(--sans);color:var(--cacau-l);cursor:pointer;letter-spacing:.04em}
+  .btn[disabled]{opacity:.4;pointer-events:none}
+  .campo{width:100%;font:400 15px var(--sans);padding:14px 18px;border-radius:14px;border:0;background:#fff;color:var(--cacau);box-shadow:inset 0 0 0 1px var(--linha-c);outline:none}
+  .campo:focus{box-shadow:inset 0 0 0 2px var(--rose)}
+  .rot{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-d);margin:22px 0 10px;display:block}
+
+  /* palco do mapa (lado direito do simulador) */
+  .palco{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a221b 0%,#1a0f0c 70%);min-height:560px;display:grid;place-items:center;color:var(--ink)}
+  .palco::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(240,194,171,.18),transparent 55%);pointer-events:none}
+  .palco svg.mapa{width:min(78%,360px);height:auto;overflow:visible}
+  .mapa .contorno{fill:none;stroke:url(#gOuro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .mapa .pele{fill:url(#gPele);opacity:.12;transition:opacity 1s}
+  .mapa .zona{fill:rgba(240,194,171,.06);stroke:rgba(240,194,171,.35);stroke-width:1;stroke-dasharray:3 4;cursor:pointer;transition:fill .3s,stroke .3s}
+  .mapa .zona:hover{fill:rgba(240,194,171,.22);stroke:var(--rose-l)}
+  .mapa .zona.on{fill:rgba(240,194,171,.38);stroke:#FFE3D4;stroke-dasharray:none;filter:drop-shadow(0 0 10px rgba(255,190,160,.8))}
+  .mapa .rotulo{font:500 10px var(--sans);letter-spacing:.18em;fill:var(--rose-l);text-transform:uppercase;pointer-events:none;opacity:.0;transition:opacity .3s}
+  .mapa .zona:hover + .rotulo,.mapa .zona.on + .rotulo{opacity:1}
+  .palco .tag{position:absolute;top:20px;left:22px;font-size:10px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;z-index:2}
+  .palco .dica{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--muted);z-index:2;padding:0 20px}
+  .palco .vista{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .7s;pointer-events:none}
+  .palco .vista.on{opacity:1;pointer-events:auto}
+  .brilho-pele .pele{opacity:.5;animation:vidro 3s ease-in-out infinite}
+  @keyframes vidro{50%{opacity:.75}}
+  .faisca{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(255,210,190,.9);pointer-events:none;animation:faisca 1.6s ease-out forwards}
+  @keyframes faisca{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+  /* vista relaxar: círculo que respira */
+  .aura{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#F6CDB6 0%,#D49577 40%,rgba(160,98,75,0) 70%);animation:aura 8s ease-in-out infinite;filter:blur(1px)}
+  @keyframes aura{0%,100%{transform:scale(.7);opacity:.6}45%{transform:scale(1.15);opacity:1}}
+
+  /* resultado */
+  .resultado{display:none}
+  .resultado.on{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;animation:entra .8s cubic-bezier(.2,.7,.2,1)}
+  .res-arte{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(74,44,35,.6)}
+  .res-arte img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .res-arte .selo{position:absolute;left:16px;top:16px;background:rgba(20,11,9,.75);color:var(--champ);font-size:10px;letter-spacing:.3em;text-transform:uppercase;padding:8px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+  .res-txt h3{font-size:clamp(40px,4vw,56px)}
+  .res-txt .para{font-family:var(--script);font-size:34px;color:var(--rose-d);display:block;margin-bottom:-4px}
+  .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+  .numeros div{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--linha-c)}
+  .numeros b{font-family:var(--serif);font-size:30px;font-weight:500;display:block;line-height:1}
+  .numeros small{font-size:11px;color:var(--cacau-l);letter-spacing:.06em}
+  .radar-box{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:inset 0 0 0 1px var(--linha-c)}
+  .radar-box svg{width:200px;height:200px}
+  .radar-box ul{list-style:none;display:grid;gap:8px;font-size:13px}
+  .radar-box li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--linha-c);padding-bottom:6px}
+  .radar-box li b{font-weight:600;color:var(--rose-d)}
+  .tambem{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--cacau-l)}
+  .linha-tempo{display:flex;gap:0;margin:22px 0 6px}
+  .linha-tempo div{flex:1;position:relative;padding-top:18px;font-size:12px;color:var(--cacau-l);line-height:1.35}
+  .linha-tempo div::before{content:"";position:absolute;top:4px;left:0;right:0;height:1px;background:var(--linha-c)}
+  .linha-tempo div::after{content:"";position:absolute;top:0;left:0;width:9px;height:9px;border-radius:50%;background:var(--rose)}
+  .linha-tempo b{display:block;color:var(--cacau);font-weight:600;font-size:12.5px}
+
+  /* ---------- procedimentos ---------- */
+  .faixa{overflow:hidden;padding:26px 0;border-top:1px solid var(--linha-c);border-bottom:1px solid var(--linha-c);background:var(--creme);position:relative;z-index:3}
+  .faixa .trilho{display:flex;gap:48px;width:max-content;animation:corre 50s linear infinite}
+  .faixa span{font-family:var(--serif);font-size:30px;font-style:italic;color:var(--cacau);white-space:nowrap;display:flex;align-items:center;gap:48px}
+  .faixa span::after{content:"✦";font-style:normal;font-size:14px;color:var(--rose)}
+  @keyframes corre{to{transform:translateX(-50%)}}
+  .procs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1px;background:var(--linha-c);border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--linha-c)}
+  .proc{background:var(--creme);padding:26px 24px;transition:background .3s}
+  .proc:hover{background:#fff}
+  .proc .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .proc h4{font-family:var(--serif);font-size:24px;font-weight:500}
+  .proc .min{font-size:11px;letter-spacing:.14em;color:var(--rose-d);white-space:nowrap}
+  .proc p{font-size:13.5px;line-height:1.6;color:var(--cacau-l);margin-top:8px}
+
+  /* ---------- experiência (ritual spa) ---------- */
+  .escuro-sec{position:relative;z-index:3;background:var(--noite);color:var(--ink);overflow:hidden}
+  .escuro-sec::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(circle,rgba(212,149,119,.18),transparent 60%);pointer-events:none}
+  .ritual{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:20px;counter-reset:r}
+  .ritual article{position:relative;padding:26px 22px 24px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px var(--linha);min-height:250px;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
+  .ritual article:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--rose-l),0 30px 60px -30px rgba(212,149,119,.5)}
+  .ritual article::before{counter-increment:r;content:"0" counter(r);font-family:var(--serif);font-size:54px;font-style:italic;background:var(--ouro);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .ritual h4{font-family:var(--serif);font-size:26px;font-weight:500;margin-top:auto}
+  .ritual p{font-size:13px;line-height:1.6;color:var(--muted);margin-top:8px}
+
+  /* pausa para respirar */
+  .pausa{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:120px}
+  .respiro{position:relative;width:min(420px,80vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center;cursor:pointer}
+  .respiro .anel{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px var(--linha)}
+  .respiro .anel:nth-child(2){inset:12%}
+  .respiro .anel:nth-child(3){inset:24%}
+  .respiro .bola{width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE6D8,#D49577 55%,#7E4532);box-shadow:0 0 80px rgba(240,170,140,.45);transition:transform 4s cubic-bezier(.45,0,.55,1)}
+  .respiro .fala{position:absolute;bottom:-44px;left:0;right:0;text-align:center;font-family:var(--serif);font-size:26px;font-style:italic;color:var(--rose-l);min-height:32px}
+  .respiro .num{position:absolute;font-family:var(--serif);font-size:44px;color:#2a160f;pointer-events:none}
+
+  /* ---------- contato ---------- */
+  .contato{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:stretch}
+  .cartao-zap{border-radius:30px;padding:48px;background:var(--noite);color:var(--ink);position:relative;overflow:hidden}
+  .cartao-zap::after{content:"";position:absolute;right:-120px;bottom:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(212,149,119,.35),transparent 65%)}
+  .cartao-zap img{width:150px;mix-blend-mode:screen;margin-bottom:10px}
+  .cartao-zap .lead{color:var(--muted)}
+  .info{display:grid;gap:14px}
+  .info a,.info div{display:flex;gap:16px;align-items:center;text-decoration:none;background:#fff;border-radius:20px;padding:20px 22px;box-shadow:inset 0 0 0 1px var(--linha-c);transition:.25s}
+  .info a:hover{transform:translateX(4px);box-shadow:inset 0 0 0 1px var(--rose)}
+  .info .ic{width:46px;height:46px;border-radius:50%;background:var(--blush);display:grid;place-items:center;flex:none}
+  .info .ic svg{width:22px;height:22px;stroke:var(--rose-d);fill:none;stroke-width:1.5}
+  .info b{display:block;font-family:var(--serif);font-size:22px;font-weight:500}
+  .info small{font-size:12.5px;color:var(--cacau-l)}
+  footer{position:relative;z-index:3;background:var(--noite);color:var(--muted);text-align:center;padding:50px 6vw 40px;font-size:12px;letter-spacing:.06em}
+  footer img{width:120px;margin:0 auto 14px;mix-blend-mode:screen;opacity:.9}
+
+  /* WhatsApp flutuante */
+  .zap{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;text-decoration:none}
+  .zap .bal{background:#fff;color:var(--cacau);font-size:13px;padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateX(10px);transition:.4s;pointer-events:none;white-space:nowrap}
+  .zap:hover .bal,.zap.fala .bal{opacity:1;transform:none}
+  .zap .bot{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25D366;box-shadow:0 12px 30px -6px rgba(37,211,102,.6);position:relative}
+  .zap .bot::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:pulsa 2.4s infinite}
+  @keyframes pulsa{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  .zap svg{width:32px;height:32px;fill:#fff}
+
+  .revela{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .revela.ver{opacity:1;transform:none}
+
+  /* ---------- celular ---------- */
+  @media (max-width:980px){
+    .sim,.resultado.on,.jan,.contato,.pausa{grid-template-columns:1fr}
+    .palco{min-height:400px;order:-1}
+    .ritual{grid-template-columns:1fr 1fr}
+    .jan img{max-height:46vh}
+  }
+  @media (max-width:1080px){ nav.menu{display:none} }
+  @media (max-width:820px){
+    .cena{min-height:110vh;align-items:flex-end;padding:100px 6vw 90px;justify-content:flex-start!important}
+    .painel{background:linear-gradient(180deg,rgba(20,11,9,0),rgba(20,11,9,.75) 18%);padding:30px 4px 0;border-radius:0}
+    .lead{font-size:15px}
+    .secao{padding:90px 6vw}
+    .sim{padding:18px;border-radius:24px}
+    .op3{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr 1fr}
+    .radar-box{grid-template-columns:1fr;justify-items:center}
+    .ritual{grid-template-columns:1fr}
+    .cartao-zap{padding:32px}
+    .jan .corpo{padding:28px 22px}
+    .dica-rolar{display:none}
+    .marca small{display:none}
+    .abas{display:flex;flex-wrap:wrap;border-radius:18px}
+    .abas button{padding:9px 13px;font-size:12px}
+    .painel::before{inset:-60px -6vw}
+    header .btn.peq{padding:10px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation-duration:.01s!important;transition-duration:.2s!important} }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div id="carregando"><div><img src="img/logo-escuro.jpg" alt="Leveny"><div class="barra"><i></i></div></div></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="topo">
+  <a class="marca" href="#inicio" aria-label="Leveny Spa, início">
+    <span class="m"><img src="img/logo-escuro.jpg" alt=""></span>
+    <span><b>Leveny</b><small>Spa · Estética · Bem-estar</small></span>
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#protocolos">Protocolos</a>
+    <a href="#ritual">Monte seu ritual</a>
+    <a href="#procedimentos">Procedimentos</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="btn peq" data-zap="Olá, Leveny! Vim pelo site e gostaria de agendar uma avaliação." href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+    Agendar
+  </a>
+</header>
+
+<!-- ===================== CENAS 3D ===================== -->
+<main>
+<div class="cenas">
+  <section class="cena" id="inicio" data-lado="esquerda">
+    <div class="painel" style="max-width:600px">
+      <div class="olho">Spa · Estética · Bem-estar</div>
+      <h1>Um tempo <em>só seu.</em></h1>
+      <p class="lead">Na Leveny, cada cuidado começa por uma escuta. Estética facial e corporal, enzimoterapia e rituais de spa <strong>escolhidos para você</strong>, não para todo mundo.</p>
+      <div class="acoes">
+        <a class="btn" href="#ritual">Monte seu ritual ✦</a>
+        <a class="btn vazado" href="#protocolos">Conhecer os protocolos</a>
+      </div>
+      <div class="selos">
+        <div><b>13</b><small>protocolos Lévora</small></div>
+        <div><b>Facial</b><small>& corporal</small></div>
+        <div><b>Sem</b><small>agulhas · enzimoterapia</small></div>
+      </div>
+    </div>
+    <div class="dica-rolar">ROLE<i></i></div>
+  </section>
+
+  <section class="cena" data-lado="direita">
+    <div class="painel">
+      <div class="olho">Ciência & cuidado</div>
+      <h2>Ativos que <em>conversam</em> com a sua pele.</h2>
+      <p class="lead">A enzimoterapia usa ativos enzimáticos de uso tópico, <strong>sem agulhas</strong>, combinados conforme a avaliação. Pode ser associada a tecnologias como radiofrequência e corrente russa.</p>
+      <ul class="lista-fina">
+        <li>Avaliação e checagem de contraindicações antes de toda sessão</li>
+        <li>Protocolo montado para a sua necessidade</li>
+        <li>Home care orientado para manter o resultado em casa</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cena" data-lado="esquerda">
+    <div class="painel">
+      <div class="olho">Corpo</div>
+      <h2>Leveza, contorno e <em>firmeza.</em></h2>
+      <p class="lead">Drenagem, modeladora, enzimoterapia corporal, radiofrequência, criolipólise e endermologia. Protocolos para gordura localizada, celulite, estrias, flacidez e inchaço.</p>
+      <div class="acoes"><a class="btn vazado" href="#protocolos" data-aba="corporal">Ver protocolos corporais</a></div>
+    </div>
+  </section>
+
+  <section class="cena" data-lado="direita">
+    <div class="painel">
+      <div class="olho">Spa</div>
+      <h2>Tempo para <em>receber</em> cuidado.</h2>
+      <p class="lead">Escalda-pés, banheira, pedras quentes ou ventosas, e um chá no final. Um ritual para desacelerar, sozinha ou para presentear alguém especial.</p>
+      <div class="acoes"><a class="btn" href="#experiencia">Conhecer o ritual</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="borda-topo"></div>
+
+<!-- ===================== PROTOCOLOS ===================== -->
+<section class="claro-sec" id="protocolos">
+  <div class="secao">
+    <div class="cabeca revela">
+      <div>
+        <div class="olho">Linha exclusiva</div>
+        <h2>Protocolos <em>Lévora</em></h2>
+        <p class="lead">Treze caminhos de cuidado criados pela Leveny. Toque em um para ver para que serve e o que ele reúne.</p>
+      </div>
+      <div class="abas" role="tablist">
+        <button class="on" data-filtro="todos">Todos</button>
+        <button data-filtro="facial">Facial</button>
+        <button data-filtro="corporal">Corporal</button>
+        <button data-filtro="bem-estar">Bem-estar</button>
+      </div>
+    </div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+<dialog id="janela">
+  <button class="fechar" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button>
+  <div class="jan">
+    <img id="jImg" alt="">
+    <div class="corpo">
+      <div class="olho" id="jTipo" style="margin:0"></div>
+      <h3 id="jNome"></h3>
+      <p class="script" id="jFrase" style="font-size:30px;color:var(--rose-d)"></p>
+      <p class="lead" id="jDesc" style="margin:0"></p>
+      <div class="meta" id="jMeta"></div>
+      <div class="acoes" style="margin-top:8px">
+        <a class="btn" id="jZap" target="_blank" rel="noopener">Quero saber mais pelo WhatsApp</a>
+      </div>
+      <p class="aviso">Indicação mediante avaliação profissional. Gestantes e lactantes precisam de liberação médica.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===================== SIMULADOR ===================== -->
+<section class="claro-sec sim-sec" id="ritual">
+  <div class="secao">
+    <div class="cabeca revela">
+      <div>
+        <div class="olho">Interativo</div>
+        <h2>Monte seu <em>ritual</em></h2>
+        <p class="lead">Responda em um minuto e veja na hora o protocolo Lévora que mais combina com você. Depois é só enviar para a Leveny pelo WhatsApp.</p>
+      </div>
+    </div>
+
+    <div class="sim revela" id="sim">
+      <div>
+        <div class="passos"><i class="on"></i><i></i><i></i></div>
+
+        <!-- etapa 1 -->
+        <div class="etapa on" data-etapa="1">
+          <h3>O que você quer <em class="script" style="color:var(--rose-d);font-style:normal">cuidar</em> hoje?</h3>
+          <p class="sub">Escolha um caminho. Você pode voltar e trocar quando quiser.</p>
+          <div class="opcoes op3">
+            <button class="op" data-area="rosto">
+              <span class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="6.5" ry="8"/><path d="M9 10.5h.01M15 10.5h.01M9.5 15c1.5 1.2 3.5 1.2 5 0"/></svg></span>
+              <b>Rosto</b><small>Manchas, viço, linhas, acne, olhar cansado</small>
+            </button>
+            <button class="op" data-area="corpo">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3c-1 3 0 5 1 7-2 2-3 5-2 11M15 3c1 3 0 5-1 7 2 2 3 5 2 11M10 10h4"/></svg></span>
+              <b>Corpo</b><small>Contorno, celulite, estrias, firmeza, inchaço</small>
+            </button>
+            <button class="op" data-area="relaxar">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-4-2-7-5-7-9 3 0 5 1 7 4 2-3 4-4 7-4 0 4-3 7-7 9Z"/><path d="M12 16c-1-3-1-7 0-12 1 5 1 9 0 12Z"/></svg></span>
+              <b>Relaxar</b><small>Estresse, tensão, cansaço, um dia especial</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- etapa 2 -->
+        <div class="etapa" data-etapa="2">
+          <h3 id="e2titulo">O que mais te incomoda?</h3>
+          <p class="sub" id="e2sub">Toque nas áreas do desenho ou escolha abaixo. Até 3 opções.</p>
+          <div class="chips" id="chips"></div>
+          <div class="rodape-etapa">
+            <button class="voltar" data-voltar>← Voltar</button>
+            <button class="btn" id="ir3" disabled>Continuar</button>
+          </div>
+        </div>
+
+        <!-- etapa 3 -->
+        <div class="etapa" data-etapa="3">
+          <h3>Quase lá. <em class="script" style="color:var(--rose-d);font-style:normal">Conte mais</em></h3>
+          <div id="extraPele">
+            <span class="rot">Sua pele é mais</span>
+            <div class="chips" data-grupo="pele">
+              <button>Oleosa</button><button>Mista</button><button>Seca</button><button>Sensível</button><button>Não sei</button>
+            </div>
+          </div>
+          <span class="rot">Quanto tempo você quer se dar?</span>
+          <div class="chips" data-grupo="tempo">
+            <button>Uma pausa rápida</button><button>Cerca de 2 horas</button><button>Um dia de spa</button>
+          </div>
+          <span class="rot">Como podemos te chamar? (opcional)</span>
+          <input class="campo" id="nome" maxlength="30" placeholder="Seu primeiro nome" autocomplete="given-name">
+          <div class="rodape-etapa">
+            <button class="voltar" data-voltar>← Voltar</button>
+            <button class="btn" id="verRitual">Ver meu ritual ✦</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- palco visual -->
+      <div class="palco" id="palco">
+        <span class="tag" id="palcoTag">Mapa Leveny</span>
+        <div class="vista on" data-vista="inicio">
+          <div style="text-align:center;padding:30px;position:relative;z-index:2">
+            <img src="img/logo-escuro.jpg" alt="" style="width:200px;mix-blend-mode:screen;margin:0 auto">
+            <p style="font-family:var(--serif);font-style:italic;font-size:24px;color:var(--rose-l);margin-top:6px">Escolha um caminho para começar</p>
+          </div>
+        </div>
+        <div class="vista" data-vista="rosto">
+          <svg class="mapa" viewBox="0 0 300 380" id="mapaRosto">
+            <defs>
+              <linearGradient id="gOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6CDB6"/><stop offset=".5" stop-color="#D49577"/><stop offset="1" stop-color="#F0C2AB"/></linearGradient>
+              <radialGradient id="gPele" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#FFE9DD"/><stop offset="1" stop-color="#D49577"/></radialGradient>
+            </defs>
+            <path class="pele" d="M150 40c-58 0-88 48-88 112 0 70 38 128 88 128s88-58 88-128c0-64-30-112-88-112Z"/>
+            <!-- cabelo -->
+            <path class="contorno" d="M62 150c-6-70 30-122 88-122 62 0 98 52 90 128M62 150c-8 40-4 92 10 130M240 156c8 40 2 90-12 126" opacity=".55"/>
+            <path class="contorno" d="M150 40c-58 0-88 48-88 112 0 70 38 128 88 128s88-58 88-128c0-64-30-112-88-112Z"/>
+            <path class="contorno" d="M104 150q16-9 32 0M164 150q16-9 32 0" />
+            <path class="contorno" d="M108 160q12 8 24 0M168 160q12 8 24 0" opacity=".7"/>
+            <path class="contorno" d="M150 160v40q-6 8-14 6M150 200q6 8 14 6" opacity=".8"/>
+            <path class="contorno" d="M128 236q22 14 44 0M133 236q17-6 34 0"/>
+            <path class="contorno" d="M118 276c2 30-4 52-24 66M182 276c-2 30 4 52 24 66" opacity=".7"/>
+            <!-- zonas -->
+            <ellipse class="zona" data-z="testa" cx="150" cy="100" rx="62" ry="30"/><text class="rotulo" x="150" y="64" text-anchor="middle">Testa</text>
+            <ellipse class="zona" data-z="olhos" cx="150" cy="160" rx="74" ry="20"/><text class="rotulo" x="150" y="190" text-anchor="middle">Olhos</text>
+            <ellipse class="zona" data-z="bochechas" cx="100" cy="208" rx="26" ry="24"/><text class="rotulo" x="62" y="246" text-anchor="middle">Bochechas</text>
+            <ellipse class="zona" data-z="bochechas" cx="200" cy="208" rx="26" ry="24"/><text class="rotulo" x="238" y="246" text-anchor="middle">Bochechas</text>
+            <ellipse class="zona" data-z="queixo" cx="150" cy="262" rx="40" ry="20"/><text class="rotulo" x="150" y="296" text-anchor="middle">Boca e queixo</text>
+            <ellipse class="zona" data-z="pescoco" cx="150" cy="322" rx="46" ry="22"/><text class="rotulo" x="150" y="362" text-anchor="middle">Pescoço e papada</text>
+            <path class="zona" data-z="couro" d="M78 108c0-50 30-74 72-74s72 24 72 74c-20-26-44-36-72-36s-52 10-72 36Z"/><text class="rotulo" x="150" y="24" text-anchor="middle">Couro cabeludo</text>
+          </svg>
+        </div>
+        <div class="vista" data-vista="corpo">
+          <svg class="mapa" viewBox="0 0 300 420" id="mapaCorpo" style="width:min(62%,280px)">
+            <g class="contorno">
+              <circle cx="150" cy="42" r="24"/>
+              <path d="M140 66v12M160 66v12"/>
+              <path d="M118 80h64c14 0 22 10 24 24l6 66 10 74M118 80c-14 0-22 10-24 24l-6 66-10 74"/>
+              <path d="M110 120c4 24 8 44 2 70-6 26-12 46-6 74 4 30 4 60 0 100l-4 36M190 120c-4 24-8 44-2 70 6 26 12 46 6 74-4 30-4 60 0 100l4 36"/>
+              <path d="M150 260v4M136 372l-2 36M164 372l2 36" opacity=".6"/>
+              <path d="M126 130q24 14 48 0" opacity=".5"/>
+            </g>
+            <path class="zona" data-z="bracos" d="M92 110l-8 66 22 4 6-60Z"/><text class="rotulo" x="58" y="150" text-anchor="middle">Braços</text>
+            <path class="zona" data-z="bracos" d="M208 110l8 66-22 4-6-60Z"/><text class="rotulo" x="244" y="150" text-anchor="middle">Braços</text>
+            <ellipse class="zona" data-z="abdomen" cx="150" cy="200" rx="34" ry="34"/><text class="rotulo" x="150" y="150" text-anchor="middle">Abdômen</text>
+            <ellipse class="zona" data-z="flancos" cx="108" cy="214" rx="12" ry="26"/><text class="rotulo" x="70" y="214" text-anchor="end">Cintura</text>
+            <ellipse class="zona" data-z="flancos" cx="192" cy="214" rx="12" ry="26"/><text class="rotulo" x="230" y="214">Cintura</text>
+            <ellipse class="zona" data-z="culote" cx="150" cy="268" rx="52" ry="22"/><text class="rotulo" x="150" y="305" text-anchor="middle">Quadril e culote</text>
+            <path class="zona" data-z="coxas" d="M108 290h38l-4 70h-30ZM154 290h38l-4 70h-30Z"/><text class="rotulo" x="150" y="380" text-anchor="middle">Coxas e pernas</text>
+          </svg>
+        </div>
+        <div class="vista" data-vista="relaxar">
+          <div style="text-align:center;position:relative;z-index:2">
+            <div class="aura" style="margin:0 auto"></div>
+            <p style="font-family:var(--serif);font-style:italic;font-size:24px;color:var(--rose-l);margin-top:18px">inspire… e solte devagar</p>
+          </div>
+        </div>
+        <p class="dica" id="palcoDica"></p>
+      </div>
+    </div>
+
+    <!-- resultado -->
+    <div class="resultado" id="resultado">
+      <div class="res-arte"><img id="rImg" alt=""><span class="selo">Seu ritual sugerido</span></div>
+      <div class="res-txt">
+        <span class="para" id="rPara">Para você</span>
+        <h3 id="rNome"></h3>
+        <p class="lead" id="rDesc" style="margin-top:12px"></p>
+        <div class="numeros">
+          <div><b id="rSes"></b><small>indicação média</small></div>
+          <div><b id="rDur"></b><small>por sessão</small></div>
+          <div><b id="rFreq"></b><small>frequência</small></div>
+        </div>
+        <div class="radar-box">
+          <svg viewBox="-110 -110 220 220" id="radar"></svg>
+          <ul id="radarLista"></ul>
+        </div>
+        <div class="linha-tempo">
+          <div><b>Avaliação</b>escuta e checagem</div>
+          <div><b>Sessões</b>protocolo sob medida</div>
+          <div><b>Home care</b><span id="rHome">cuidado em casa</span></div>
+          <div><b>Manutenção</b>brilho que fica</div>
+        </div>
+        <div class="tambem" id="rTambem"></div>
+        <div class="acoes">
+          <a class="btn" id="rZap" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+            Enviar meu ritual pelo WhatsApp
+          </a>
+          <button class="btn vazado" id="refazer">Refazer</button>
+        </div>
+        <p class="aviso" style="margin-top:16px">Esta é uma sugestão inicial, não um diagnóstico. O protocolo final é definido na avaliação com a profissional da Leveny. Gestantes e lactantes precisam de liberação médica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCEDIMENTOS ===================== -->
+<div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+<section class="claro-sec" id="procedimentos">
+  <div class="secao">
+    <div class="cabeca revela">
+      <div>
+        <div class="olho">Avulsos</div>
+        <h2>Procedimentos <em>corporais</em></h2>
+        <p class="lead">Para quem quer uma sessão pontual ou somar ao seu protocolo.</p>
+      </div>
+      <a class="btn vazado" data-zap="Olá, Leveny! Quero saber valores e horários dos procedimentos." href="#" target="_blank" rel="noopener">Consultar horários</a>
+    </div>
+    <div class="procs revela" id="procs"></div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIÊNCIA ===================== -->
+<section class="escuro-sec" id="experiencia">
+  <div class="secao">
+    <div class="cabeca revela">
+      <div>
+        <div class="olho">Lévora Spa</div>
+        <h2>O ritual, <em>passo a passo.</em></h2>
+        <p class="lead">Uma experiência sensorial completa, do primeiro minuto até o chá no final.</p>
+      </div>
+      <a class="btn" data-zap="Olá, Leveny! Quero agendar o ritual Lévora Spa." href="#" target="_blank" rel="noopener">Agendar o ritual</a>
+    </div>
+    <div class="ritual revela">
+      <article><h4>Acolhimento</h4><p>Conversa rápida, avaliação e ambiente com música suave e aroma.</p></article>
+      <article><h4>Escalda-pés</h4><p>Água morna, sais e massagem nos pés para começar a soltar.</p></article>
+      <article><h4>Banheira</h4><p>Banho relaxante com sais ou espuma, no tempo certo.</p></article>
+      <article><h4>Massagem</h4><p>Você escolhe: pedras quentes ou ventosas.</p></article>
+      <article><h4>Chá & pausa</h4><p>Relaxamento na maca, chá ou água aromatizada e dicas de autocuidado.</p></article>
+    </div>
+
+    <div class="pausa revela">
+      <div>
+        <div class="olho">Pausa Leveny</div>
+        <h2>Um minuto <em>para você.</em></h2>
+        <p class="lead">Antes de agendar, que tal respirar com a gente? Toque na esfera e siga o ritmo: inspire em 4, segure em 4, solte em 6.</p>
+        <p class="lead" id="ciclos" style="font-family:var(--serif);font-style:italic;font-size:20px;color:var(--rose-l)"></p>
+      </div>
+      <div class="respiro" id="respiro" role="button" aria-label="Começar respiração guiada" tabindex="0">
+        <span class="anel"></span><span class="anel"></span><span class="anel"></span>
+        <span class="bola" id="bola"></span>
+        <span class="num" id="numResp"></span>
+        <span class="fala" id="falaResp">toque para começar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTATO ===================== -->
+<section class="claro-sec" id="contato">
+  <div class="secao">
+    <div class="contato revela">
+      <div class="cartao-zap">
+        <img src="img/logo-escuro.jpg" alt="Leveny">
+        <h2 style="position:relative;z-index:1">Vamos cuidar <em>de você?</em></h2>
+        <p class="lead" style="position:relative;z-index:1">Agende sua avaliação pelo WhatsApp. A gente responde e encontra o melhor horário.</p>
+        <div class="acoes" style="position:relative;z-index:1">
+          <a class="btn" data-zap="Olá, Leveny! Vim pelo site e gostaria de agendar uma avaliação." href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+      </div>
+      <div class="info">
+        <a data-zap="Olá, Leveny! Vim pelo site." href="#" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+          <span><b>(11) 99367-9455</b><small>WhatsApp · agendamentos</small></span>
+        </a>
+        <a href="https://www.instagram.com/levenyspa/" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+          <span><b>@levenyspa</b><small>Bastidores, resultados e novidades</small></span>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Otto+Unger+711+Mogi+das+Cruzes+SP" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><b>Mogi das Cruzes · SP</b><small>R. Otto Unger, 711 · Centro</small></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo-escuro.jpg" alt="Leveny Spa">
+  <div>Leveny Spa · Estética e Bem-estar · Mogi das Cruzes/SP</div>
+  <div style="margin-top:8px;opacity:.7">Resultados variam de pessoa para pessoa. Todo protocolo é indicado após avaliação profissional.</div>
+</footer>
+
+<a class="zap" id="zapFlut" data-zap="Olá, Leveny! Vim pelo site e gostaria de agendar uma avaliação." href="#" target="_blank" rel="noopener" aria-label="Falar com a Leveny no WhatsApp">
+  <span class="bal">Fale com a Leveny ✦</span>
+  <span class="bot"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+</a>
+
+<script>
+/* ========= dados da Leveny ========= */
+const ZAP = '5511993679455';
+const linkZap = txt => `https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;
+document.querySelectorAll('[data-zap]').forEach(a => a.href = linkZap(a.dataset.zap));
+
+// eixos do radar: hidratação, luminosidade, firmeza, textura, contorno, relaxamento
+const P = {
+  regard:   {nome:'Lévora Regard',  tipo:'facial',   frase:'Cuidado delicado para o olhar.', desc:'Hidratação e cuidado da aparência de olheiras, bolsas e linhas finas ao redor dos olhos.', reune:'Regard', ses:'6 sessões', dur:'~1h30', freq:'semanal', home:'hidratante para a área dos olhos', eixo:[3,2,2,1,0,1]},
+  origem:   {nome:'Lévora Origem',  tipo:'facial',   frase:'Renovação e luminosidade.', desc:'Cuidado facial para a textura, a maciez e o viço. Reúne o Lumi, a nossa "pele de vidro": foco em manchas, melasma, hidratação e brilho.', reune:'Origem + Lumi', ses:'6 sessões', dur:'~2h', freq:'semanal ou quinzenal', home:'Time Skin Exo (noite) e Bio Zyme Complex (dia)', eixo:[3,3,1,2,0,0]},
+  restore:  {nome:'Lévora Restore', tipo:'facial',   frase:'Hidratação, proteção e conforto.', desc:'Cuidado da barreira da pele, com atenção ao ressecamento, à sensibilidade e à vermelhidão (rosácea), sem agredir.', reune:'Restore + Calme', ses:'6 semanas', dur:'~2h', freq:'semanal', home:'Skin Zyme Ox e máscara revitalizante', eixo:[3,1,1,2,0,1]},
+  eternal:  {nome:'Lévora Eternal', tipo:'facial',   frase:'Sua essência permanece.', desc:'Cuidado facial da aparência das linhas, da firmeza e da vitalidade da pele, incluindo pescoço e papada.', reune:'Eternal + Black', ses:'8 sessões', dur:'~2h', freq:'semanal', home:'Skin Zyme Retinol e Hydra Face', eixo:[2,2,3,2,1,0]},
+  follicle: {nome:'Lévora Follicle',tipo:'facial',   frase:'O cuidado começa na raiz.', desc:'Cuidado do couro cabeludo, equilíbrio da oleosidade e melhora da aparência dos fios.', reune:'Follicle Detox + Follicle Crescimento', ses:'conforme avaliação', dur:'~1h', freq:'semanal', home:'rotina capilar indicada na avaliação', eixo:[2,1,1,2,0,1]},
+  balance:  {nome:'Lévora Balance', tipo:'facial',   frase:'Pele limpa, leve e equilibrada.', desc:'Limpeza de pele enzimática, com opção de extração sem dor, e cuidado para acne e oleosidade (Balance Corp).', reune:'Balance + Balance Corp', ses:'6 semanas', dur:'~1h30', freq:'semanal ou quinzenal', home:'sabonete enzimático e Zyme Control', eixo:[1,2,0,3,0,0], foto:'img/logo-claro.jpg'},
+  tonus:    {nome:'Lévora Tônus',   tipo:'corporal', frase:'Cuidado que acompanha sua transformação.', desc:'Cuidado corporal voltado à aparência da firmeza e da elasticidade da pele, ideal no pós-emagrecimento.', reune:'Tônus + Shape Pós-Emagrecimento', ses:'12 sessões', dur:'~2h', freq:'semanal', home:'Hydra Corpore dia e noite', eixo:[2,0,3,2,2,0]},
+  stretch:  {nome:'Lévora Stretch', tipo:'corporal', frase:'Atenção à história da pele.', desc:'Hidratação e cuidado da textura corporal e da aparência de estrias e cicatrizes.', reune:'Stretch + Balance Corp', ses:'6 semanas', dur:'~2h', freq:'semanal', home:'Hydra Corpore dia e noite', eixo:[3,1,1,3,0,0]},
+  sculpt:   {nome:'Lévora Sculpt',  tipo:'corporal', frase:'Contorno corporal personalizado.', desc:'Cuidado estético do contorno e de áreas com gordura localizada. Pode somar radiofrequência, criolipólise ou endermologia.', reune:'Sculpt + Slim + Shape', ses:'12 sessões', dur:'~2h', freq:'semanal', home:'Lipozyme diário', eixo:[0,0,2,1,3,0]},
+  cell:     {nome:'Lévora Cell',    tipo:'corporal', frase:'Cuidado da textura corporal.', desc:'Cuidado direcionado à aparência da celulite e das irregularidades da pele.', reune:'Cell', ses:'10 sessões', dur:'~1h30', freq:'semanal', home:'hidratação diária e mais água', eixo:[1,0,2,3,2,0]},
+  recovery: {nome:'Lévora Recovery',tipo:'corporal', frase:'Acolhimento em cada etapa.', desc:'Cuidado estético complementar após procedimentos, conforme avaliação e orientações do profissional responsável.', reune:'Recovery', ses:'conforme avaliação', dur:'~1h', freq:'conforme orientação', home:'orientações do seu profissional', eixo:[2,0,1,1,1,3]},
+  lympha:   {nome:'Lévora Lympha',  tipo:'corporal', frase:'Leveza e conforto para o corpo.', desc:'Drenagem e cuidado da sensação de inchaço e peso corporal. Ótimo para pernas cansadas.', reune:'Lympha + Circula + Detox', ses:'8 a 10 sessões', dur:'~1h', freq:'1 a 2x por semana', home:'mais água e pernas para cima no fim do dia', eixo:[1,0,1,1,2,3]},
+  spa:      {nome:'Lévora Spa',     tipo:'bem-estar',frase:'Tempo para receber cuidado.', desc:'Massagens e rituais personalizados para relaxamento e bem-estar: escalda-pés, banheira, pedras quentes ou ventosas e chá.', reune:'Balance Body + Spa', ses:'1 experiência', dur:'~2h', freq:'sempre que precisar', home:'um momento de pausa por dia', eixo:[2,1,0,1,0,3]},
+  signature:{nome:'Lévora Signature',tipo:'bem-estar',frase:'A experiência exclusiva Leveny.', desc:'Composição sob medida que integra cuidados faciais, corporais e de bem-estar. Perfeito para presentear.', reune:'Signature Personalizado + Platinum + Royal', ses:'1 dia especial', dur:'meio período', freq:'datas especiais', home:'kit de cuidados indicado', eixo:[3,3,2,2,1,3]},
+};
+const foto = k => P[k].foto || `img/levora-${k}.jpg`;
+const ORDEM = ['regard','origem','restore','eternal','follicle','tonus','stretch','sculpt','cell','recovery','lympha','spa','signature'];
+const EIXOS = ['Hidratação','Luminosidade','Firmeza','Textura','Contorno','Relaxamento'];
+
+// queixas → protocolos (peso) e zona do desenho
+const Q = {
+  rosto: [
+    {t:'Olheiras e bolsas', z:'olhos', p:{regard:3}},
+    {t:'Linhas finas', z:'olhos', p:{regard:2,eternal:2}},
+    {t:'Flacidez e linhas de expressão', z:'testa', p:{eternal:3}},
+    {t:'Papada e pescoço', z:'pescoco', p:{eternal:3}},
+    {t:'Manchas e melasma', z:'bochechas', p:{origem:3}},
+    {t:'Pele opaca, sem viço', z:'bochechas', p:{origem:3}},
+    {t:'Cravos e oleosidade', z:'testa', p:{balance:3}},
+    {t:'Acne', z:'queixo', p:{balance:3,restore:1}},
+    {t:'Cicatrizes de acne', z:'bochechas', p:{restore:2,origem:1}},
+    {t:'Vermelhidão e sensibilidade', z:'bochechas', p:{restore:3}},
+    {t:'Ressecamento', z:'queixo', p:{restore:2,origem:1}},
+    {t:'Queda ou oleosidade nos fios', z:'couro', p:{follicle:3}},
+  ],
+  corpo: [
+    {t:'Gordura localizada', z:'abdomen', p:{sculpt:3}},
+    {t:'Contorno da cintura', z:'flancos', p:{sculpt:3}},
+    {t:'Celulite', z:'culote', p:{cell:3}},
+    {t:'Estrias', z:'coxas', p:{stretch:3}},
+    {t:'Flacidez', z:'bracos', p:{tonus:3}},
+    {t:'Pós-emagrecimento', z:'abdomen', p:{tonus:3}},
+    {t:'Inchaço e retenção', z:'coxas', p:{lympha:3}},
+    {t:'Pernas pesadas', z:'coxas', p:{lympha:3}},
+    {t:'Pós-procedimento', z:'abdomen', p:{recovery:3}},
+  ],
+  relaxar: [
+    {t:'Estresse e ansiedade', p:{spa:3}},
+    {t:'Tensão nos ombros e costas', p:{spa:3}},
+    {t:'Cansaço nas pernas', p:{lympha:2,spa:1}},
+    {t:'Quero um dia especial', p:{signature:3}},
+    {t:'Vou presentear alguém', p:{signature:3}},
+    {t:'Dormir melhor', p:{spa:2}},
+  ],
+};
+
+/* ========= grade de protocolos ========= */
+const grade = document.getElementById('grade');
+const rotTipo = {facial:'Facial', corporal:'Corporal', 'bem-estar':'Bem-estar'};
+grade.innerHTML = ORDEM.map(k => { const p = P[k]; return `
+  <article class="cartao revela" data-k="${k}" data-tipo="${p.tipo}" tabindex="0">
+    <div class="foto"><img loading="lazy" src="${foto(k)}" alt="${p.nome}"></div>
+    <div class="txt"><div class="tipo">${rotTipo[p.tipo]}</div><h3>${p.nome.replace('Lévora ','')}</h3><p>${p.frase}</p></div>
+    <span class="brilho"></span>
+  </article>`; }).join('');
+
+function filtrar(f) {
+  document.querySelectorAll('.abas button').forEach(b => b.classList.toggle('on', b.dataset.filtro === f));
+  grade.querySelectorAll('.cartao').forEach(c => c.classList.toggle('some', f !== 'todos' && c.dataset.tipo !== f));
+}
+document.querySelectorAll('.abas button').forEach(b => b.onclick = () => filtrar(b.dataset.filtro));
+document.querySelectorAll('[data-aba]').forEach(a => a.addEventListener('click', () => filtrar(a.dataset.aba)));
+
+// cartão inclina em 3D seguindo o mouse
+grade.querySelectorAll('.cartao').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.transform = `perspective(900px) rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg) translateY(-6px)`;
+    c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+  });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+  const abrir = () => abrirProtocolo(c.dataset.k);
+  c.addEventListener('click', abrir); c.addEventListener('keydown', e => e.key === 'Enter' && abrir());
+});
+
+const janela = document.getElementById('janela');
+function abrirProtocolo(k) {
+  const p = P[k];
+  jImg.src = foto(k); jImg.alt = p.nome;
+  jTipo.textContent = rotTipo[p.tipo]; jNome.textContent = p.nome; jFrase.textContent = p.frase; jDesc.textContent = p.desc;
+  jMeta.innerHTML = `<span class="chip">✦ Reúne: ${p.reune}</span><span class="chip">${p.ses}</span><span class="chip">${p.dur} por sessão</span>`;
+  jZap.href = linkZap(`Olá, Leveny! Vi o protocolo ${p.nome} no site e gostaria de saber mais.`);
+  janela.showModal();
+}
+janela.addEventListener('click', e => { if (e.target === janela) janela.close(); });
+
+/* ========= procedimentos ========= */
+const PROCS = [
+  ['Drenagem linfática','50/60 min','Movimentos leves e ritmados que ajudam a diminuir inchaço e retenção, com sensação de leveza.'],
+  ['Massagem modeladora','30 min por área','Movimentos firmes para contorno corporal, circulação e aparência da celulite.'],
+  ['Massagem relaxante','50/60 min','Movimentos suaves e profundos para aliviar a tensão e acalmar corpo e mente.'],
+  ['Pedras quentes','60 min','Massagem relaxante com o calor das pedras para um relaxamento profundo.'],
+  ['Ventosaterapia','30 min','Sucção controlada que estimula a circulação e relaxa a musculatura.'],
+  ['Escalda-pés','20/30 min','Água morna, sais e massagem nos pés. Simples e transformador.'],
+  ['Criolipólise','60/90 min por região','Resfriamento controlado para gordura localizada em áreas específicas. Não é tratamento para emagrecimento.'],
+  ['Manthus','40 min','Ultrassom e correntes para protocolos de medidas, celulite e retenção.'],
+  ['Endermologia','20 min','Sucção mecânica e rolamento que trabalham o tecido e a aparência da celulite.'],
+  ['Radiofrequência','40 min','Estimula o colágeno e melhora a aparência da flacidez.'],
+  ['Corrente russa','40 min','Tonifica a musculatura e auxilia no contorno corporal.'],
+  ['Enzimoterapia corporal','2 horas','Ativos tópicos, sem agulhas, para gordura localizada e contorno, conforme avaliação.'],
+];
+procs.innerHTML = PROCS.map(([n,m,d]) => `<div class="proc"><div class="t"><h4>${n}</h4><span class="min">${m}</span></div><p>${d}</p></div>`).join('');
+const nomesFaixa = ['Enzimoterapia','Pele de vidro','Drenagem','Pedras quentes','Rejuvenescimento','Escalda-pés','Contorno','Ventosaterapia','Limpeza de pele','Radiofrequência'];
+trilho.innerHTML = [...nomesFaixa, ...nomesFaixa].map(n => `<span>${n}</span>`).join('');
+
+/* ========= simulador ========= */
+const estado = { area:null, sel:new Set(), pele:null, tempo:null };
+const etapas = [...document.querySelectorAll('.etapa')];
+function irEtapa(n) {
+  etapas.forEach(e => e.classList.toggle('on', +e.dataset.etapa === n));
+  document.querySelectorAll('.passos i').forEach((i, k) => i.classList.toggle('on', k < n));
+}
+function mostrarVista(v) {
+  document.querySelectorAll('.vista').forEach(x => x.classList.toggle('on', x.dataset.vista === v));
+  const tags = {inicio:'Mapa Leveny', rosto:'Mapa do rosto', corpo:'Mapa do corpo', relaxar:'Modo relaxar'};
+  palcoTag.textContent = tags[v];
+  palcoDica.textContent = v === 'rosto' || v === 'corpo' ? 'Toque nas áreas para marcar o que você quer cuidar' : '';
+}
+document.querySelectorAll('[data-area]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-area]').forEach(x => x.classList.toggle('on', x === b));
+  if (estado.area !== b.dataset.area) estado.sel.clear();
+  estado.area = b.dataset.area;
+  const t = {rosto:['O que você quer cuidar no rosto?','Toque nas áreas do desenho ou escolha abaixo. Até 3 opções.'], corpo:['O que você quer cuidar no corpo?','Toque nas áreas do desenho ou escolha abaixo. Até 3 opções.'], relaxar:['O que você está sentindo?','Escolha até 3. A gente prepara um momento para isso.']}[estado.area];
+  e2titulo.textContent = t[0]; e2sub.textContent = t[1];
+  extraPele.style.display = estado.area === 'rosto' ? '' : 'none';
+  desenharChips(); mostrarVista(estado.area); setTimeout(() => irEtapa(2), 250);
+});
+function desenharChips() {
+  chips.innerHTML = Q[estado.area].map((q, i) => `<button data-i="${i}" class="${estado.sel.has(i) ? 'on' : ''}">${q.t}</button>`).join('');
+  chips.querySelectorAll('button').forEach(b => b.onclick = () => alternar(+b.dataset.i));
+  atualizarZonas();
+}
+function alternar(i) {
+  if (estado.sel.has(i)) estado.sel.delete(i);
+  else { if (estado.sel.size >= 3) estado.sel.delete(estado.sel.values().next().value); estado.sel.add(i); }
+  desenharChips();
+}
+function atualizarZonas() {
+  const zonas = new Set([...estado.sel].map(i => Q[estado.area][i].z));
+  document.querySelectorAll('.mapa .zona').forEach(z => z.classList.toggle('on', zonas.has(z.dataset.z)));
+  ir3.disabled = estado.sel.size === 0;
+}
+document.querySelectorAll('.mapa .zona').forEach(z => z.addEventListener('click', e => {
+  // marca a 1ª queixa daquela área; clicando de novo, desmarca as da área
+  const lista = Q[estado.area] || [];
+  const daZona = lista.map((q, i) => q.z === z.dataset.z ? i : -1).filter(i => i >= 0);
+  const ja = daZona.filter(i => estado.sel.has(i));
+  if (ja.length) ja.forEach(i => estado.sel.delete(i));
+  else if (daZona.length) { if (estado.sel.size >= 3) estado.sel.delete(estado.sel.values().next().value); estado.sel.add(daZona[0]); faiscas(e); }
+  desenharChips();
+}));
+function faiscas(e) {
+  const r = palco.getBoundingClientRect();
+  for (let k = 0; k < 10; k++) {
+    const s = document.createElement('i'); s.className = 'faisca';
+    s.style.left = (e.clientX - r.left) + 'px'; s.style.top = (e.clientY - r.top) + 'px';
+    s.style.setProperty('--dx', (Math.random() - .5) * 120 + 'px'); s.style.setProperty('--dy', (Math.random() - .5) * 120 + 'px');
+    palco.appendChild(s); setTimeout(() => s.remove(), 1700);
+  }
+}
+document.querySelectorAll('[data-voltar]').forEach(b => b.onclick = () => irEtapa(Math.max(1, +b.closest('.etapa').dataset.etapa - 1)));
+ir3.onclick = () => irEtapa(3);
+document.querySelectorAll('[data-grupo]').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+  g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  estado[g.dataset.grupo] = b.textContent;
+}));
+
+verRitual.onclick = () => {
+  const pontos = {};
+  [...estado.sel].forEach(i => Object.entries(Q[estado.area][i].p).forEach(([k, v]) => pontos[k] = (pontos[k] || 0) + v));
+  if (estado.tempo === 'Um dia de spa') pontos.signature = (pontos.signature || 0) + (estado.area === 'relaxar' ? 3 : 1.5);
+  if (estado.pele === 'Sensível' && estado.area === 'rosto') pontos.restore = (pontos.restore || 0) + 1.5;
+  if (estado.pele === 'Oleosa' && estado.area === 'rosto') pontos.balance = (pontos.balance || 0) + 1;
+  const ranking = Object.entries(pontos).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  const top = P[ranking[0]];
+  const nome = document.getElementById('nome').value.trim().split(' ')[0];
+
+  rImg.src = foto(ranking[0]); rImg.alt = top.nome;
+  rPara.textContent = nome ? `Para você, ${nome}` : 'Para você';
+  rNome.textContent = top.nome;
+  rDesc.textContent = top.desc;
+  rSes.textContent = top.ses; rDur.textContent = top.dur; rFreq.textContent = top.freq;
+  rHome.textContent = top.home;
+  const outros = ranking.slice(1, 3).map(k => P[k]);
+  rTambem.innerHTML = outros.length ? 'Também combina com você: ' + outros.map(o => `<span class="chip">${o.nome}</span>`).join('') : '';
+
+  // radar: soma dos eixos dos protocolos sugeridos, pesada pelo ranking
+  const eixo = [0,0,0,0,0,0];
+  ranking.slice(0, 3).forEach((k, r) => P[k].eixo.forEach((v, j) => eixo[j] += v * [1, .5, .3][r]));
+  const max = Math.max(...eixo, 1);
+  desenharRadar(eixo.map(v => v / max));
+  radarLista.innerHTML = eixo.map((v, j) => ({ n: EIXOS[j], v: Math.round(v / max * 100) })).sort((a, b) => b.v - a.v).slice(0, 4)
+    .map(x => `<li>${x.n}<b>${x.v}%</b></li>`).join('');
+
+  const queixas = [...estado.sel].map(i => Q[estado.area][i].t).join(', ');
+  const msg = `Olá, Leveny! ${nome ? 'Sou ' + nome + '. ' : ''}Fiz o "Monte seu ritual" no site.\n` +
+    `✦ Quero cuidar: ${{rosto:'rosto', corpo:'corpo', relaxar:'relaxar e bem-estar'}[estado.area]}\n` +
+    `✦ O que me incomoda: ${queixas}\n` +
+    (estado.pele ? `✦ Minha pele: ${estado.pele}\n` : '') + (estado.tempo ? `✦ Tempo: ${estado.tempo}\n` : '') +
+    `✦ Ritual sugerido: ${top.nome}${outros.length ? ' (também: ' + outros.map(o => o.nome).join(', ') + ')' : ''}\n` +
+    `Gostaria de agendar uma avaliação!`;
+  rZap.href = linkZap(msg);
+
+  document.getElementById('palco').classList.add('brilho-pele');
+  sim.style.display = 'none';
+  resultado.classList.add('on');
+  resultado.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+refazer.onclick = () => {
+  estado.area = null; estado.sel.clear(); estado.pele = estado.tempo = null;
+  document.querySelectorAll('.op.on,[data-grupo] .on').forEach(x => x.classList.remove('on'));
+  resultado.classList.remove('on'); sim.style.display = ''; irEtapa(1); mostrarVista('inicio');
+  sim.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+function desenharRadar(v) {
+  const R = 80, n = 6, pt = (i, r) => [Math.sin(i / n * 6.283) * r, -Math.cos(i / n * 6.283) * r];
+  let s = '<defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C2AB"/><stop offset="1" stop-color="#A0624B"/></linearGradient></defs>';
+  [.25, .5, .75, 1].forEach(k => s += `<polygon points="${[...Array(n)].map((_, i) => pt(i, R * k).join(',')).join(' ')}" fill="none" stroke="rgba(160,98,75,.18)"/>`);
+  for (let i = 0; i < n; i++) { const [x, y] = pt(i, R), [lx, ly] = pt(i, R + 16); s += `<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="rgba(160,98,75,.15)"/><text x="${lx}" y="${ly + 3}" text-anchor="middle" font-size="8.5" font-family="Montserrat" fill="#7E5B4F">${EIXOS[i]}</text>`; }
+  const zero = [...Array(n)].map((_, i) => '0,0').join(' ');
+  const cheio = v.map((k, i) => pt(i, R * Math.max(.08, k)).join(',')).join(' ');
+  s += `<polygon points="${zero}" fill="url(#gR)" fill-opacity=".55" stroke="#A0624B" stroke-width="1.5"><animate attributeName="points" from="${zero}" to="${cheio}" dur="1.2s" fill="freeze" calcMode="spline" keySplines=".2 .7 .2 1"/></polygon>`;
+  radar.innerHTML = s;
+}
+
+/* ========= respiração guiada ========= */
+let respirando = false, ciclosFeitos = 0;
+const fases = [['inspire…', 4, 1.6], ['segure', 4, 1.6], ['solte devagar…', 6, .8]];
+respiro.addEventListener('click', comecar); respiro.addEventListener('keydown', e => e.key === 'Enter' && comecar());
+function comecar() {
+  if (respirando) return; respirando = true; ciclosFeitos = 0; ciclo();
+}
+function ciclo() {
+  let f = 0;
+  const passo = () => {
+    if (f >= fases.length) { ciclosFeitos++; ciclos.textContent = `${ciclosFeitos} de 4 respirações ✦`; if (ciclosFeitos < 4) return ciclo(); respirando = false; falaResp.textContent = 'que bom ter você aqui ✦'; numResp.textContent = ''; bola.style.transform = ''; return; }
+    const [txt, seg, esc] = fases[f]; falaResp.textContent = txt;
+    bola.style.transitionDuration = seg + 's'; bola.style.transform = `scale(${esc})`;
+    let n = seg; numResp.textContent = n;
+    const t = setInterval(() => { n--; numResp.textContent = n > 0 ? n : ''; if (n <= 0) { clearInterval(t); f++; passo(); } }, 1000);
+  };
+  passo();
+}
+
+/* ========= aparições e topo ========= */
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ver'); obs.unobserve(e.target); } }), { threshold: .18 });
+document.querySelectorAll('.painel,.revela').forEach(el => obs.observe(el));
+const topo = document.getElementById('topo');
+const primeiroClaro = document.getElementById('protocolos');
+function aoRolar() {
+  topo.classList.toggle('rolou', scrollY > 40);
+  const r = primeiroClaro.getBoundingClientRect().top, contato = document.getElementById('experiencia').getBoundingClientRect();
+  topo.classList.toggle('claro', r < 70 && !(contato.top < 70 && contato.bottom > 70));
+}
+addEventListener('scroll', aoRolar, { passive: true }); aoRolar();
+setTimeout(() => zapFlut.classList.add('fala'), 4000); setTimeout(() => zapFlut.classList.remove('fala'), 9000);
+
+/* ========= tirar a tela de carregando ========= */
+const tirar = () => document.getElementById('carregando').classList.add('ok');
+addEventListener('leveny:pronto', () => setTimeout(tirar, 300));
+setTimeout(tirar, 6000); // segurança: se o 3D demorar, mostra o site assim mesmo
+</script>
+<script type="module" src="leveny-3d.js"></script>
+</body>
+</html>
