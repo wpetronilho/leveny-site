@@ -132,6 +132,27 @@
   .cartao:hover .brilho{opacity:1}
   .cartao.some{display:none}
 
+
+  /* ===== protocolos Leveny (catálogo com ícones) ===== */
+  .lv-sec{background:linear-gradient(180deg,#FBF6F2,#F7ECE5 60%,#FBF6F2)}
+  .lv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:18px}
+  .lv{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:26px 22px 22px;border-radius:22px;background:linear-gradient(170deg,#fff,#FFF8F4);box-shadow:0 1px 0 var(--linha-c),0 18px 44px -32px rgba(74,44,35,.45),inset 0 0 0 1px rgba(201,132,104,.14);text-decoration:none;color:inherit;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;overflow:hidden}
+  .lv::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 20% 0%,rgba(232,180,154,.28),transparent 55%);opacity:0;transition:opacity .45s;pointer-events:none}
+  .lv:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(74,44,35,.6),inset 0 0 0 1px rgba(201,132,104,.3)}
+  .lv:hover::after{opacity:1}
+  .lv .ico{position:relative;width:76px;height:88px;margin-bottom:14px;display:grid;place-items:center;border-radius:44px 44px 38px 38px;background:radial-gradient(circle at 50% 30%,#fff,#F6E2D7 75%);box-shadow:inset 0 0 0 1.4px rgba(201,132,104,.55),0 0 0 5px #fff,0 0 0 6px rgba(201,132,104,.25),0 14px 26px -14px rgba(142,82,61,.6);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .lv:hover .ico{transform:translateY(-3px) rotateY(18deg)}
+  .lv .ico::before{content:"";position:absolute;top:-7px;left:50%;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#E8B49A,#A0624B);border-radius:2px}
+  .lv svg{width:46px;height:46px;fill:none;stroke:url(#rgIcone);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .lv .tipo{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-d)}
+  .lv h3{font-size:25px;line-height:1.1;margin-top:2px}
+  .lv p{font-size:13.5px;line-height:1.55;color:var(--cacau-l);margin-top:4px;flex:1}
+  .lv .mais{margin-top:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-d);display:inline-flex;gap:8px;align-items:center;transition:gap .3s}
+  .lv:hover .mais{gap:14px}
+  .lv.some{display:none}
+  .lv-nota{margin-top:30px;font-size:12.5px;line-height:1.6;color:var(--cacau-l);text-align:center;max-width:640px;margin-inline:auto}
+  @media (max-width:640px){.lv-grade{grid-template-columns:1fr 1fr;gap:12px}.lv{padding:20px 15px 16px}.lv .ico{width:62px;height:72px}.lv svg{width:38px;height:38px}.lv h3{font-size:20px}.lv p{font-size:12.5px}}
+
   /* janela do protocolo */
   dialog{margin:auto;border:0;padding:0;border-radius:26px;max-width:min(960px,94vw);width:100%;background:var(--creme);color:var(--cacau);box-shadow:0 40px 120px rgba(0,0,0,.5);overflow:hidden}
   dialog::backdrop{background:rgba(74,44,35,.4);backdrop-filter:blur(6px)}
@@ -408,7 +429,8 @@
     <span><b>Leveny</b><small>Spa · Estética · Bem-estar</small></span>
   </a>
   <nav class="menu" aria-label="Seções">
-    <a href="#protocolos">Protocolos</a>
+    <a href="#protocolos">Lévora</a>
+    <a href="#leveny">Protocolos Leveny</a>
     <a href="#ritual">Monte seu ritual</a>
     <a href="#procedimentos">Procedimentos</a>
     <a href="#videos">Vídeos</a>
@@ -437,7 +459,7 @@
       <div class="selos">
         <div><b>13</b><small>protocolos Lévora</small></div>
         <div><b>Facial</b><small>& corporal</small></div>
-        <div><b>Sem</b><small>agulhas · enzimoterapia</small></div>
+        <div><b>31</b><small>cuidados Leveny</small></div>
       </div>
     </div>
     <div class="dica-rolar">ROLE<i></i></div>
@@ -515,6 +537,29 @@
       </div>
     </div>
     <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+<!-- ===================== PROTOCOLOS LEVENY ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgIcone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9967A"/><stop offset=".55" stop-color="#A0624B"/><stop offset="1" stop-color="#C98468"/></linearGradient></defs></svg>
+<section class="claro-sec lv-sec" id="leveny">
+  <div class="secao">
+    <div class="cabeca revela">
+      <div>
+        <div class="olho">Catálogo Leveny Spa</div>
+        <h2>Protocolos <em>Leveny</em></h2>
+        <p class="lead">Todos os cuidados da casa, do rosto ao corpo e ao bem-estar. Toque em um para conversar com a gente e montar o seu.</p>
+      </div>
+      <div class="abas" id="abasLv" role="tablist">
+        <button class="on" data-f="todos">Todos</button>
+        <button data-f="facial">Facial</button>
+        <button data-f="avancada">Estética avançada</button>
+        <button data-f="corporal">Corporal</button>
+        <button data-f="spa">Spa</button>
+      </div>
+    </div>
+    <div class="lv-grade" id="lvGrade"></div>
+    <p class="lv-nota revela">Todos os procedimentos são indicados após avaliação. Os de estética avançada são realizados por profissional habilitado. Os resultados variam de pessoa para pessoa.</p>
   </div>
 </section>
 
@@ -905,6 +950,88 @@ const Q = {
   ],
 };
 
+
+/* ========= protocolos Leveny (catálogo) ========= */
+const ROSTO = 'M24 7c-7 0-11.5 5.6-11.5 13.5C12.5 30 18 40 24 40s11.5-10 11.5-19.5C35.5 12.6 31 7 24 7z';
+const GOTA = 'M24 7c6 8.5 11 14.5 11 21a11 11 0 0 1-22 0c0-6.5 5-12.5 11-21z';
+const ICO = {
+  limpeza: ROSTO+'M19 21h.01M29 21h.01M20.5 31c2 1.6 5 1.6 7 0M40 9.5a2.2 2.2 0 1 0 .01 0M42.5 17a1.4 1.4 0 1 0 .01 0M37 15a1 1 0 1 0 .01 0',
+  enzima: ROSTO+'M19 21h.01M29 21h.01M20.5 31c2 1.6 5 1.6 7 0M36 6c6 1 8 6 6 12-6-1-8-6-6-12zM37 8l4.5 9',
+  hidrata: GOTA+'M18.5 29.5a6 6 0 0 0 5 5.5',
+  lips: 'M5 24c5-6.5 10-8.5 14-6.5 2.3 1.2 7.7 1.2 10 0 4-2 9 0 14 6.5-4.5 7.5-11 10.5-19 10.5S9.5 31.5 5 24zM5 24c8 2.5 30 2.5 38 0M24 6.5c2.2 3 3.5 5 3.5 6.6a3.5 3.5 0 0 1-7 0c0-1.6 1.3-3.6 3.5-6.6z',
+  brilho: 'M24 6l3 14.5L41.5 24 27 27.5 24 42l-3-14.5L6.5 24 21 20.5zM38 7v6M35 10h6M10 36v4M8 38h4',
+  peeling: 'M7 15c6-4 11 4 17 0s11-4 17 0M7 24c6-4 11 4 17 0s11-4 17 0M7 33c6-4 11 4 17 0s11-4 17 0M39 37l3 3',
+  drenaRosto: ROSTO+'M19 21h.01M29 21h.01M20.5 31c2 1.6 5 1.6 7 0M40 14v13m-3-3 3 3 3-3M8 14v13m-3-3 3 3 3-3',
+  yoga: 'M24 37c-4-4-5-10 0-18 5 8 4 14 0 18zM24 37c-6-1-11-5-12-12 6 0 10 3 12 7M24 37c6-1 11-5 12-12-6 0-10 3-12 7M24 37c-8 1-14-1-17-5 4-2 9-2 12 0M24 37c8 1 14-1 17-5-4-2-9-2-12 0M24 9a3 3 0 1 0 .01 0',
+  micro: 'M10 13h20a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM12 25.5v2M17 25.5v2M22 25.5v2M27 25.5v2M12 10.5v2M17 10.5v2M22 10.5v2M27 10.5v2M33 19h4l5 20',
+  seringa: 'M33 6l9 9M37.5 10.5l-4 4M35 13L16 32l-5-5 19-19zM13.5 29.5L7 41M21 24l-3-3M25 20l-3-3',
+  fio: 'M6 34c5-12 10-12 14-2s9 10 14-2 6-8 8-12M41 8l3-3M38 14c1.5-2.4 3-4.5 6-9',
+  colageno: 'M24 6l15 8.5v17L24 40 9 31.5v-17zM24 6v34M9 14.5l30 17M39 14.5l-30 17M24 18a5 5 0 1 0 .01 0',
+  preenche: GOTA+'M24 22v12M18 28h12',
+  gluteo: 'M24 9v8c0 3-2 5-2 8M12 10c-3 7-4 14-2 20 2 7 8 10 13 6 0 0 .5-.4 1-.4s1 .4 1 .4c5 4 11 1 13-6 2-6 1-13-2-20',
+  booster: GOTA+'M37 8v6M34 11h6M9 33v5M6.5 35.5h5M18.5 29.5a6 6 0 0 0 5 5.5',
+  vasinho: 'M24 42V26M24 26c0-6-3-10-9-13M24 26c0-5 4-9 10-11M15 13c-2-2-2-5-1-7M15 13c-3 0-6 1-8 3M34 15c1-3 4-4 7-4M34 15c2 2 2 5 1 8M24 32c-3-1-6-1-9 1',
+  celulite: 'M6 15c1.5-4.5 4.5-4.5 6 0s4.5 4.5 6 0 4.5-4.5 6 0 4.5 4.5 6 0 4.5-4.5 6 0 4.5 4.5 6 0M6 36c6-2 30-2 36 0M24 20v10m-4-4 4 4 4-4M38 26v4M36 28h4',
+  flor: 'M24 24c-3-5-3-11 0-16 3 5 3 11 0 16zM24 24c5-3 11-3 16 0-5 3-11 3-16 0zM24 24c3 5 3 11 0 16-3-5-3-11 0-16zM24 24c-5 3-11 3-16 0 5-3 11-3 16 0zM24 22a2 2 0 1 0 .01 0',
+  frio: 'M24 5v38M7.5 14.5l33 19M40.5 14.5l-33 19M20 8l4 4 4-4M20 40l4-4 4 4M8 19.5l5.5-1.5-1.5-5.5M40 28.5l-5.5 1.5 1.5 5.5M40 19.5l-5.5-1.5 1.5-5.5M8 28.5l5.5 1.5-1.5 5.5',
+  drenaCorpo: 'M24 5a4 4 0 1 0 .01 0M24 13c-4 0-6 3-6 7l1 9h10l1-9c0-4-2-7-6-7zM19.5 29L18 43M28.5 29L30 43M6 16c3-2 4 2 7 0M6 24c3-2 4 2 7 0M35 16c3-2 4 2 7 0M35 24c3-2 4 2 7 0',
+  hidrolipo: 'M14 8c3 4.5 5 7.5 5 10a5 5 0 0 1-10 0c0-2.5 2-5.5 5-10zM34 8c3 4.5 5 7.5 5 10a5 5 0 0 1-10 0c0-2.5 2-5.5 5-10zM6 34c4-4 8 4 12 0s8 4 12 0 8 4 12 0M6 41c4-4 8 4 12 0s8 4 12 0 8 4 12 0',
+  mao: 'M17 42c-3-3-6-8-7-12l-2-6c-.6-2 2-3 3.4-1.4L15 27V11a2.5 2.5 0 0 1 5 0v11-14a2.5 2.5 0 0 1 5 0v14-12a2.5 2.5 0 0 1 5 0v13-9a2.5 2.5 0 0 1 5 0v14c0 6-2 11-5 15',
+  pump: 'M12 30c0-9 5-16 12-16s12 7 12 16zM8 30h32M24 14V7M19 7h10M14 38c3-2 6 2 10 0s7 2 10 0',
+  drenaDupla: 'M16 6a5.5 5.5 0 1 0 .01 0M16 17c-4 0-6 3-6 7l1 8h10l1-8c0-4-2-7-6-7zM11 32l-1 10M21 32l1 10M30 16c3-3 6 3 9 0M30 24c3-3 6 3 9 0M30 32c3-3 6 3 9 0',
+  pedras: 'M14 41h20c3 0 5-2 5-4.5S37 32 34 32H14c-3 0-5 2-5 4.5s2 4.5 5 4.5zM16 32h16c2.5 0 4-1.6 4-3.6S34.5 24 32 24H16c-2.5 0-4 2-4 4s1.5 4 4 4zM19 24h10c2 0 3-1.3 3-3s-1-3-3-3H19c-2 0-3 1.3-3 3s1 3 3 3zM24 14c0-3 2-4 2-7M20 13c0-2 1.5-3 1.5-5',
+  escalda: 'M7 26h34l-3 13c-.5 2-2 3-4 3H14c-2 0-3.5-1-4-3zM5 26h38M16 20c0-3 3-4 3-7s-3-4-3-6M24 20c0-3 3-4 3-7s-3-4-3-6M32 20c0-3 3-4 3-7s-3-4-3-6',
+  esfolia: 'M24 8a16 16 0 1 0 .01 0M17 18h.01M24 15h.01M31 18h.01M14 25h.01M21 23h.01M28 23h.01M34 25h.01M18 31h.01M25 30h.01M31 32h.01M24 36h.01',
+  pe: 'M17 42c-4 0-6-3-6-7 0-6 3-10 3-16 0-5 3-8 7-8s7 4 7 9c0 6-3 9-3 14s-3 8-8 8zM30 8a2.5 2.5 0 1 0 .01 0M35 11a2 2 0 1 0 .01 0M38.5 15.5a1.7 1.7 0 1 0 .01 0M40 21a1.5 1.5 0 1 0 .01 0M18 23h.01M21 29h.01M17 34h.01',
+  ventosa: 'M16 18h16v4c0 2 3 4 3 9v5c0 2-2 4-4 4H17c-2 0-4-2-4-4v-5c0-5 3-7 3-9zM18 18v-6a6 6 0 0 1 12 0v6M6 44h36',
+  plasma: 'M27 5L15 26h9l-4 17 14-23h-9l4-15zM8 12l3 2M40 12l-3 2M7 34h4M37 34h4',
+  vela: 'M17 22h14v18c0 1.2-1 2-2 2H19c-1 0-2-.8-2-2zM24 22v-4M24 7c3 3.5 4 6 4 7.5a4 4 0 0 1-8 0c0-1.5 1-4 4-7.5zM9 42h30M8 12l3 1.5M40 12l-3 1.5M10 21h3M35 21h3',
+};
+const LV = [
+  ['facial','Limpeza de pele','limpeza','Remove impurezas e cravos, respeitando as condições da sua pele.'],
+  ['facial','Limpeza de pele enzimática','enzima','Limpeza facial com esfoliação enzimática, delicada e sem agulhas.'],
+  ['facial','Hidratação e revitalização facial','hidrata','Cuidados para o conforto, a hidratação e o viço da pele.'],
+  ['facial','Hidragloss','lips','Cuidado voltado à hidratação e à aparência dos lábios.'],
+  ['facial','Clareamento facial','brilho','Cuidado voltado à aparência das manchas e à uniformidade do tom.'],
+  ['facial','Peeling','peeling','Renovação da pele. O tipo de peeling é definido na avaliação.'],
+  ['facial','Drenagem facial','drenaRosto','Manobras suaves para o conforto do rosto em situações de inchaço.'],
+  ['facial','Yoga facial','yoga','Sequência de movimentos e exercícios para a musculatura do rosto.'],
+  ['avancada','Microagulhamento','micro','Procedimento com microagulhas voltado à textura da pele.'],
+  ['avancada','Toxina botulínica','seringa','Suaviza temporariamente as linhas de expressão. As áreas são definidas na avaliação.'],
+  ['avancada','Fios de PDO','fio','Fios absorvíveis. A finalidade depende do tipo de fio e da indicação profissional.'],
+  ['avancada','Bioestimuladores de colágeno','colageno','Injetáveis usados em protocolos voltados à firmeza e à qualidade da pele.'],
+  ['avancada','Preenchimento','preenche','Pode ser indicado para valorizar contornos ou restaurar volume. A região é definida na avaliação.'],
+  ['avancada','Preenchimento glúteo','gluteo','Voltado ao contorno e ao volume dos glúteos, com material e indicação definidos pela equipe.'],
+  ['avancada','Skinbooster','booster','Voltado à hidratação e à qualidade da pele. A indicação depende do produto utilizado.'],
+  ['avancada','Jato de plasma','plasma','Pequenos pontos de calor controlado, gerados pela ionização do ar, estimulam a renovação da pele. Cuida da aparência da firmeza, da flacidez e das linhas de expressão.'],
+  ['avancada','Secagem de vasinhos','vasinho','Voltado à aparência de pequenos vasos superficiais, após avaliação.'],
+  ['corporal','Celulite Off','celulite','Pacote de cuidados voltado à aparência da celulite.'],
+  ['corporal','Clareamento íntimo','flor','Cuidado voltado à aparência da pigmentação na área externa, com toda a discrição.'],
+  ['corporal','Criolipólise','frio','Resfriamento controlado para áreas de gordura localizada.'],
+  ['corporal','Drenagem linfática corporal','drenaCorpo','Manobras suaves para o conforto em situações de inchaço. Há opção só para as pernas.'],
+  ['corporal','Hidrolipoclasia não aspirativa','hidrolipo','Procedimento estético localizado, oferecido em pacote e indicado na avaliação.'],
+  ['corporal','Massagem modeladora','mao','Manobras corporais com foco na aparência do contorno.'],
+  ['corporal','Pump','pump','Cuidado corporal localizado, indicado de acordo com o seu objetivo.'],
+  ['spa','Drenagem corporal e facial','drenaDupla','Drenagem para o corpo e o rosto no mesmo pacote.'],
+  ['spa','Massagem relaxante e pedras quentes','pedras','Para relaxar de verdade: sessões avulsas, pacotes ou os dois juntos.'],
+  ['spa','Escalda-pés','escalda','Banho morno para os pés, voltado ao conforto e ao relaxamento.'],
+  ['spa','Esfoliação corporal','esfolia','Remove as células superficiais e deixa a pele com toque mais suave.'],
+  ['spa','Reflexologia','pe','Massagem com pressões em pontos dos pés, voltada ao bem-estar.'],
+  ['spa','Ventosaterapia','ventosa','Ventosas com sucção localizada, conforme avaliação.'],
+  ['spa','Spa Day','vela','Experiências de bem-estar em quatro versões, para viver um dia só seu.'],
+];
+const rotLv = {facial:'Facial', avancada:'Estética avançada', corporal:'Corporal', spa:'Spa'};
+const lvGrade = document.getElementById('lvGrade');
+lvGrade.innerHTML = LV.map(([tipo, nome, ico, txt]) => `
+  <a class="lv revela" data-tipo="${tipo}" href="${linkZap('Olá, Leveny! Vi no site e quero saber mais sobre ' + nome + '.')}" target="_blank" rel="noopener">
+    <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${ICO[ico]}"/></svg></span>
+    <span class="tipo">${rotLv[tipo]}</span><h3>${nome}</h3><p>${txt}</p><span class="mais">Quero saber mais <span>→</span></span>
+  </a>`).join('');
+document.querySelectorAll('#abasLv button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#abasLv button').forEach(x => x.classList.toggle('on', x === b));
+  lvGrade.querySelectorAll('.lv').forEach(c => c.classList.toggle('some', b.dataset.f !== 'todos' && c.dataset.tipo !== b.dataset.f));
+});
+
 /* ========= grade de protocolos ========= */
 const grade = document.getElementById('grade');
 const rotTipo = {facial:'Facial', corporal:'Corporal', 'bem-estar':'Bem-estar'};
@@ -918,10 +1045,10 @@ grade.innerHTML = ORDEM.map(k => { const p = P[k]; return `
   </article>`; }).join('');
 
 function filtrar(f) {
-  document.querySelectorAll('.abas button').forEach(b => b.classList.toggle('on', b.dataset.filtro === f));
+  document.querySelectorAll('#protocolos .abas button').forEach(b => b.classList.toggle('on', b.dataset.filtro === f));
   grade.querySelectorAll('.cartao').forEach(c => c.classList.toggle('some', f !== 'todos' && c.dataset.tipo !== f));
 }
-document.querySelectorAll('.abas button').forEach(b => b.onclick = () => filtrar(b.dataset.filtro));
+document.querySelectorAll('#protocolos .abas button').forEach(b => b.onclick = () => filtrar(b.dataset.filtro));
 document.querySelectorAll('[data-aba]').forEach(a => a.addEventListener('click', () => filtrar(a.dataset.aba)));
 
 // fotos que passam sozinhas: no computador ao passar o mouse; no celular quando o cartão aparece na tela
