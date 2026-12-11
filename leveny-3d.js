@@ -24,29 +24,32 @@ try {
 renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
-const FUNDOS = ['#140B09', '#170D0C', '#1A0F0D', '#120A09'].map(c => new THREE.Color(c));
+// tema claro: off-white com rose gold (pedido da cliente)
+// valores já compensados para o filtro ACES: na tela saem #FBF6F2, #F8EFEA, #FAF2EC, #F7EDE7
+const FUNDOS = [[4.5412, 2.6502, 1.8675], [2.9827, 1.6301, 1.2465], [3.6969, 1.94, 1.3302], [2.6895, 1.4718, 1.1018]].map(([r, g, b]) => new THREE.Color().setRGB(r, g, b));
 scene.background = FUNDOS[0].clone();
-scene.fog = new THREE.FogExp2('#140B09', 0.062);
+scene.fog = new THREE.Fog(FUNDOS[0].clone(), mobile ? 15 : 13, mobile ? 34 : 31); // só some o que está longe, na cor exata do fundo
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 200);
 scene.add(camera);
-scene.add(new THREE.AmbientLight('#ffd9c8', 0.25));
+scene.add(new THREE.AmbientLight('#ffe6da', 0.55));
 const key = new THREE.DirectionalLight('#fff1ea', 1.4); key.position.set(3, 5, 4); camera.add(key);
-const rim = new THREE.PointLight('#ff9d7a', 26, 30, 1.7); rim.position.set(-5, 2, -3); camera.add(rim);
+const rim = new THREE.PointLight('#ff9d7a', 18, 30, 1.7); rim.position.set(-5, 2, -3); camera.add(rim);
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.32, 0.5, 0.86);
+bloom.enabled = false; // fundo claro: sem brilho difuso
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 /* ---------- materiais ---------- */
-const roseGold = new THREE.MeshPhysicalMaterial({ color: '#E7A98C', metalness: 1, roughness: .2, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: 1.25 });
+const roseGold = new THREE.MeshPhysicalMaterial({ color: '#C98468', metalness: 1, roughness: .24, clearcoat: 1, clearcoatRoughness: .1, envMapIntensity: 1.0 });
 const perola = new THREE.MeshPhysicalMaterial({ color: '#FFF1EA', metalness: 0, roughness: .16, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.6, sheen: 1, sheenColor: new THREE.Color('#ffc9b4'), envMapIntensity: 1.1 });
 const perolaRosa = perola.clone(); perolaRosa.color = new THREE.Color('#F2BBA6');
 
@@ -100,9 +103,9 @@ const espelho = new THREE.Group();
       float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
       void main(){ vec2 p=vUv*3.; float a=n(p+vec2(t*.15,-t*.1))*.6+n(p*2.1-vec2(t*.08,t*.12))*.4;
-        vec3 c=mix(vec3(.16,.08,.07),vec3(.95,.72,.62),smoothstep(.35,.9,a));
-        c=mix(c,vec3(1.,.93,.88),smoothstep(.75,1.,a)*.6);
-        float d=distance(vUv,vec2(.5)); c*=1.05-d*.9; gl_FragColor=vec4(c,.92); }`
+        vec3 c=mix(vec3(.93,.80,.74),vec3(.99,.93,.89),smoothstep(.3,.85,a));
+        c=mix(c,vec3(.86,.6,.5),smoothstep(.6,1.,a)*.35);
+        float d=distance(vUv,vec2(.5)); c*=1.02-d*.22; gl_FragColor=vec4(c,.96); }`
   }));
   vidro.scale.y = 1.32; vidro.position.z = -.02; espelho.add(vidro);
   espelho.userData.vidro = vidro;
@@ -165,7 +168,7 @@ scene.add(seda);
 /* ===== 4. Pedras quentes + água ===== */
 const spa = new THREE.Group();
 {
-  const pedraMat = new THREE.MeshPhysicalMaterial({ color: '#2B211E', roughness: .42, metalness: .05, clearcoat: .6, clearcoatRoughness: .3, envMapIntensity: .7 });
+  const pedraMat = new THREE.MeshPhysicalMaterial({ color: '#4A3830', roughness: .42, metalness: .05, clearcoat: .6, clearcoatRoughness: .3, envMapIntensity: .7 });
   const tam = [[1.25, .42], [1.05, .38], [.86, .34], [.66, .3], [.46, .26]];
   let y = -1.1;
   tam.forEach(([r, h], i) => {
@@ -181,11 +184,11 @@ const spa = new THREE.Group();
   const miolo = new THREE.Mesh(new THREE.SphereGeometry(.06, 16, 12), perola); flor.add(miolo);
   flor.position.y = y + .3; spa.add(flor);
   // água
-  const agua = new THREE.Mesh(new THREE.CircleGeometry(2.7, 96), new THREE.MeshPhysicalMaterial({ color: '#1d1210', roughness: .08, metalness: .3, transparent: true, opacity: .9, envMapIntensity: 1.3 }));
+  const agua = new THREE.Mesh(new THREE.CircleGeometry(2.7, 96), new THREE.MeshPhysicalMaterial({ color: '#EBCFC1', roughness: .1, metalness: .2, clearcoat: 1, transparent: true, opacity: .85, envMapIntensity: 1.1 }));
   agua.rotation.x = -Math.PI / 2; agua.position.y = -1.12; spa.add(agua);
   const ondas = [];
   for (let i = 0; i < 4; i++) {
-    const o = new THREE.Mesh(new THREE.RingGeometry(1, 1.025, 120), new THREE.MeshBasicMaterial({ color: '#F0B89F', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+    const o = new THREE.Mesh(new THREE.RingGeometry(1, 1.025, 120), new THREE.MeshBasicMaterial({ color: '#B97559', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     o.rotation.x = -Math.PI / 2; o.position.y = -1.1; o.userData.fase = i / 4; spa.add(o); ondas.push(o);
   }
   spa.userData.ondas = ondas;
@@ -206,7 +209,7 @@ for (let i = 0; i < PET; i++) {
   petVel[i] = .15 + Math.random() * .35;
 }
 const petGeo = new THREE.BufferGeometry(); petGeo.setAttribute('position', new THREE.BufferAttribute(petPos, 3));
-const petalas = new THREE.Points(petGeo, new THREE.PointsMaterial({ size: .07, map: texBrilho, color: '#ffc4ad', transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending }));
+const petalas = new THREE.Points(petGeo, new THREE.PointsMaterial({ size: .06, map: texBrilho, color: '#C98468', transparent: true, opacity: .45, depthWrite: false }));
 scene.add(petalas);
 
 /* ---------- rolagem → câmera ---------- */
@@ -239,6 +242,8 @@ function posCamera(p) {
   const arco = Math.sin(f * Math.PI) * 1.4;
   camPos.set(x * .06 + arco * (b.x - a.x > 0 ? -1 : 1) * .5, y * .3 + arco * .3, z + dist);
   olhar.set(x * .12, y * .5, z); // olha quase reto: o objeto fica ao lado do texto
+  // fundo claro não esconde o que está longe: só mostra a cena atual e a vizinha
+  OBJETOS.forEach((o, i) => { o.visible = Math.abs(i - p) < 1.6; });
   tmp.copy(FUNDOS[i0]).lerp(FUNDOS[i1], f);
   scene.background.copy(tmp); scene.fog.color.copy(tmp);
 }
@@ -288,7 +293,7 @@ function quadro() {
   spa.rotation.y = t * .12 + mouseS.x * .3;
   spa.userData.ondas.forEach(o => {
     const k = (t * .22 + o.userData.fase) % 1;
-    o.scale.setScalar(1.3 + k * 1.35); o.material.opacity = (1 - k) * .45 * Math.min(1, k * 6);
+    o.scale.setScalar(1.3 + k * 1.35); o.material.opacity = (1 - k) * .55 * Math.min(1, k * 6);
   });
   spa.userData.vela.intensity = 13 + Math.sin(t * 7) * 1.2 + Math.sin(t * 13) * .8;
 
