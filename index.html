@@ -111,9 +111,19 @@
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
   .cartao{position:relative;border-radius:22px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 1px 0 var(--linha-c),0 20px 50px -30px rgba(74,44,35,.35);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform}
   .cartao:hover{box-shadow:0 30px 70px -30px rgba(74,44,35,.55)}
-  .cartao .foto{aspect-ratio:4/5;overflow:hidden;background:var(--blush)}
-  .cartao .foto img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-  .cartao:hover .foto img{transform:scale(1.05)}
+  .cartao .foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--blush)}
+  .cartao .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.02);transition:opacity .9s ease,transform 4s ease-out}
+  .cartao .foto img.on{opacity:1}
+  .cartao .foto img.s{object-position:center}
+  .cartao.girando .foto img.on{transform:scale(1.1)}
+  .cartao:hover .foto img:first-child.on{transform:scale(1.05)}
+  .cartao .ver-como{position:absolute;left:12px;top:12px;z-index:2;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--champ);background:rgba(20,11,9,.55);backdrop-filter:blur(6px);padding:7px 11px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:.4s}
+  .cartao:hover .ver-como{opacity:1;transform:none}
+  .pontos{position:absolute;left:0;right:0;bottom:12px;z-index:2;display:flex;justify-content:center;gap:6px;opacity:0;transition:opacity .4s}
+  .cartao.girando .pontos,.jgal .pontos{opacity:1}
+  .pontos i,.pontos button{width:18px;height:3px;border-radius:3px;border:0;padding:0;background:rgba(255,255,255,.45);transition:.4s}
+  .pontos i.on,.pontos button.on{width:30px;background:#fff}
+  .jgal .pontos button{cursor:pointer;height:4px}
   .cartao .txt{padding:18px 20px 22px}
   .cartao .tipo{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-d)}
   .cartao h3{font-size:28px;margin-top:6px}
@@ -123,12 +133,16 @@
   .cartao.some{display:none}
 
   /* janela do protocolo */
-  dialog{border:0;padding:0;border-radius:26px;max-width:min(960px,94vw);width:100%;background:var(--creme);color:var(--cacau);box-shadow:0 40px 120px rgba(0,0,0,.5);overflow:hidden}
+  dialog{margin:auto;border:0;padding:0;border-radius:26px;max-width:min(960px,94vw);width:100%;background:var(--creme);color:var(--cacau);box-shadow:0 40px 120px rgba(0,0,0,.5);overflow:hidden}
   dialog::backdrop{background:rgba(20,11,9,.65);backdrop-filter:blur(6px)}
   dialog[open]{animation:abre .45s cubic-bezier(.2,.7,.2,1)}
   @keyframes abre{from{opacity:0;transform:translateY(30px) scale(.97)}}
   .jan{display:grid;grid-template-columns:1fr 1.05fr}
-  .jan img{width:100%;height:100%;object-fit:cover;max-height:86vh}
+  .jgal{position:relative;min-height:min(560px,86vh);background:var(--blush);overflow:hidden}
+  .jgal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 5s ease-out}
+  .jgal img:not(:first-child){object-position:center}
+  .jgal img.on{opacity:1;transform:scale(1.09)}
+  .jgal .pontos{bottom:18px}
   .jan .corpo{padding:44px 40px;display:flex;flex-direction:column;gap:16px;overflow:auto;max-height:86vh}
   .jan h3{font-size:46px}
   .jan .meta{display:flex;flex-wrap:wrap;gap:8px}
@@ -309,7 +323,7 @@
     .retrato{max-width:380px}
     .palco{min-height:400px;order:-1}
     .ritual{grid-template-columns:1fr 1fr}
-    .jan img{max-height:46vh}
+    .jgal{min-height:44vh}
   }
   @media (max-width:1080px){ nav.menu{display:none} }
   @media (max-width:820px){
@@ -445,7 +459,7 @@
 <dialog id="janela">
   <button class="fechar" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button>
   <div class="jan">
-    <img id="jImg" alt="">
+    <div class="jgal" id="jGal"></div>
     <div class="corpo">
       <div class="olho" id="jTipo" style="margin:0"></div>
       <h3 id="jNome"></h3>
@@ -817,9 +831,11 @@ const Q = {
 /* ========= grade de protocolos ========= */
 const grade = document.getElementById('grade');
 const rotTipo = {facial:'Facial', corporal:'Corporal', 'bem-estar':'Bem-estar'};
+const fotosDe = k => [1, 2, 3].map(i => `img/p/${k}-${i}.jpg`);
 grade.innerHTML = ORDEM.map(k => { const p = P[k]; return `
   <article class="cartao revela" data-k="${k}" data-tipo="${p.tipo}" tabindex="0">
-    <div class="foto"><img loading="lazy" src="${foto(k)}" alt="${p.nome}"></div>
+    <div class="foto"><img loading="lazy" src="${foto(k)}" alt="${p.nome}" class="on">${fotosDe(k).map(s => `<img data-src="${s}" alt="" class="s">`).join('')}
+      <span class="ver-como">✦ veja como é</span><span class="pontos">${'<i></i>'.repeat(4)}</span></div>
     <div class="txt"><div class="tipo">${rotTipo[p.tipo]}</div><h3>${p.nome.replace('Lévora ','')}</h3><p>${p.frase}</p></div>
     <span class="brilho"></span>
   </article>`; }).join('');
@@ -831,6 +847,26 @@ function filtrar(f) {
 document.querySelectorAll('.abas button').forEach(b => b.onclick = () => filtrar(b.dataset.filtro));
 document.querySelectorAll('[data-aba]').forEach(a => a.addEventListener('click', () => filtrar(a.dataset.aba)));
 
+// fotos que passam sozinhas: no computador ao passar o mouse; no celular quando o cartão aparece na tela
+const temHover = matchMedia('(hover:hover)').matches;
+const carregar = el => el.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+function mostrar(c, n) {
+  const imgs = c.querySelectorAll('.foto img'), pts = c.querySelectorAll('.pontos i');
+  imgs.forEach((im, i) => im.classList.toggle('on', i === n));
+  pts.forEach((p, i) => p.classList.toggle('on', i === n));
+  c.dataset.n = n;
+}
+function girar(c, ms) {
+  carregar(c); c.classList.add('girando'); clearInterval(c._t);
+  if (!temHover) mostrar(c, +(c.dataset.n || 0)); else mostrar(c, 1);
+  c._t = setInterval(() => mostrar(c, (+c.dataset.n + 1) % 4), ms);
+}
+function parar(c) { clearInterval(c._t); c.classList.remove('girando'); mostrar(c, 0); }
+if (!temHover) {
+  const vis = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? girar(e.target, 2200) : parar(e.target)), { threshold: .6 });
+  grade.querySelectorAll('.cartao').forEach(c => vis.observe(c));
+}
+
 // cartão inclina em 3D seguindo o mouse
 grade.querySelectorAll('.cartao').forEach(c => {
   c.addEventListener('pointermove', e => {
@@ -839,6 +875,7 @@ grade.querySelectorAll('.cartao').forEach(c => {
     c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
   });
   c.addEventListener('pointerleave', () => c.style.transform = '');
+  if (temHover) { c.addEventListener('pointerenter', () => girar(c, 1300)); c.addEventListener('pointerleave', () => parar(c)); }
   const abrir = () => abrirProtocolo(c.dataset.k);
   c.addEventListener('click', abrir); c.addEventListener('keydown', e => e.key === 'Enter' && abrir());
 });
@@ -846,13 +883,19 @@ grade.querySelectorAll('.cartao').forEach(c => {
 const janela = document.getElementById('janela');
 function abrirProtocolo(k) {
   const p = P[k];
-  jImg.src = foto(k); jImg.alt = p.nome;
+  const lista = [foto(k), ...fotosDe(k)];
+  jGal.innerHTML = lista.map((s, i) => `<img src="${s}" alt="${i ? p.nome + ', foto ilustrativa ' + i : p.nome}" class="${i ? '' : 'on'}">`).join('')
+    + `<span class="pontos">${lista.map((_, i) => `<button aria-label="Foto ${i + 1}" data-i="${i}" class="${i ? '' : 'on'}"></button>`).join('')}</span>`;
+  let n = 0; const ir = i => { n = i; jGal.querySelectorAll('img').forEach((im, j) => im.classList.toggle('on', j === n)); jGal.querySelectorAll('.pontos button').forEach((b, j) => b.classList.toggle('on', j === n)); };
+  clearInterval(janela._t); janela._t = setInterval(() => ir((n + 1) % lista.length), 2800);
+  jGal.querySelectorAll('.pontos button').forEach(b => b.onclick = () => { ir(+b.dataset.i); clearInterval(janela._t); janela._t = setInterval(() => ir((n + 1) % lista.length), 2800); });
   jTipo.textContent = rotTipo[p.tipo]; jNome.textContent = p.nome; jFrase.textContent = p.frase; jDesc.textContent = p.desc;
   jMeta.innerHTML = `<span class="chip">✦ Reúne: ${p.reune}</span><span class="chip">${p.ses}</span><span class="chip">${p.dur} por sessão</span>`;
   jZap.href = linkZap(`Olá, Leveny! Vi o protocolo ${p.nome} no site e gostaria de saber mais.`);
   janela.showModal();
 }
 janela.addEventListener('click', e => { if (e.target === janela) janela.close(); });
+janela.addEventListener('close', () => clearInterval(janela._t));
 
 /* ========= procedimentos ========= */
 const PROCS = [
