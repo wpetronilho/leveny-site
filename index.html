@@ -242,6 +242,28 @@
   .proc .min{font-size:11px;letter-spacing:.14em;color:var(--rose-d);white-space:nowrap}
   .proc p{font-size:13.5px;line-height:1.6;color:var(--cacau-l);margin-top:8px}
 
+  /* ---------- filme Lévora (destaque) ---------- */
+  .filme{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;margin-bottom:110px;padding:64px 64px 64px 70px;border-radius:36px;background:radial-gradient(ellipse at 78% 45%,rgba(212,149,119,.32),transparent 55%),radial-gradient(ellipse at 0% 100%,#2c1912,transparent 60%),var(--noite);color:var(--ink);overflow:hidden;box-shadow:0 60px 120px -60px rgba(74,44,35,.8)}
+  .filme::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--ouro);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
+  .filme .olho{color:var(--rose-l)}
+  .filme h2 em{background:var(--ouro);-webkit-background-clip:text;background-clip:text}
+  .filme .lead{color:var(--muted)}
+  .filme-frase{font-size:40px;color:var(--rose-l);margin-top:6px}
+  .filme-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .filme-tags span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--champ);padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linha)}
+  .filme .btn.vazado{color:var(--ink);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--linha)}
+  .filme-tela{position:relative;width:min(100%,340px);justify-self:center}
+  .filme-tela .moldura{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 0 90px rgba(212,149,119,.35),0 40px 80px -30px #000}
+  .filme-tela video{width:100%;height:100%;object-fit:cover;display:block}
+  .filme-tela .aro{position:absolute;inset:-14px;border-radius:40px;padding:1.5px;background:var(--ouro);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8;pointer-events:none}
+  .filme-tela .play{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s;pointer-events:none}
+  .filme-tela .play i{width:74px;height:74px;border-radius:50%;background:rgba(252,247,243,.9);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(240,194,171,.18),0 14px 40px rgba(0,0,0,.4)}
+  .filme-tela .play i::before{content:"";border-left:20px solid var(--rose-d);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+  .filme-tela.tocando .play{opacity:0}
+  .filme-tela .barra{position:absolute;left:18px;right:18px;bottom:16px;height:2px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+  .filme-tela .barra i{display:block;height:100%;width:0;background:var(--ouro)}
+  @media (max-width:980px){ .filme{grid-template-columns:1fr;padding:40px 26px 46px;gap:50px;margin-bottom:80px} .filme-tela{width:min(78%,320px)} }
+
   /* ---------- vídeos ---------- */
   .videos-sec{background:radial-gradient(ellipse at 90% 0%,#FBE3D7 0%,transparent 50%),var(--blush)}
   .reels{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
@@ -459,6 +481,27 @@
 <!-- ===================== PROTOCOLOS ===================== -->
 <section class="claro-sec" id="protocolos">
   <div class="secao">
+    <div class="filme revela" id="filme">
+      <div class="filme-txt">
+        <div class="olho">O filme Lévora</div>
+        <h2>A evolução <em>do cuidado.</em></h2>
+        <p class="script filme-frase">da pele ao espelho</p>
+        <p class="lead">Uma linha de protocolos enzimáticos e regenerativos pensada para cada fase da sua pele e do seu corpo. Dê o play, de preferência com som, e conheça a Lévora em um minuto.</p>
+        <div class="filme-tags"><span>Facial</span><span>Corporal</span><span>Bem-estar</span><span>Sem agulhas</span></div>
+        <div class="acoes">
+          <button class="btn" id="filmeSom" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Assistir com som</span></button>
+          <a class="btn vazado" href="#grade">Ver os 13 protocolos</a>
+        </div>
+      </div>
+      <div class="filme-tela">
+        <span class="aro" aria-hidden="true"></span>
+        <div class="moldura">
+          <video id="filmeVideo" muted loop playsinline preload="none" poster="videos/levora-evolucao.jpg" src="videos/levora-evolucao.mp4" aria-label="Filme Lévora, a evolução do cuidado"></video>
+          <span class="play"><i></i></span>
+          <span class="barra"><i id="filmeBarra"></i></span>
+        </div>
+      </div>
+    </div>
     <div class="cabeca revela">
       <div>
         <div class="olho">Linha exclusiva</div>
@@ -934,7 +977,6 @@ janela.addEventListener('close', () => clearInterval(janela._t));
 
 /* ========= vídeos ========= */
 const VIDEOS = [
-  ['levora-filme', 'Filme Lévora', 'A linha de protocolos criada pela Leveny.', true],
   ['tecnologia', 'Máscara e tecnologia', 'Ativos, aparelho e o viço no final.'],
   ['ativos', 'Ativos sob medida', 'Aplicados um a um, conforme a sua pele.'],
   ['luz', 'Tecnologia de luz', 'Conforto do começo ao fim da sessão.'],
@@ -964,6 +1006,24 @@ const vidObs = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && !r.dataset.pausou) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause();
 }), { threshold: .55 });
 reels.querySelectorAll('.reel').forEach(r => vidObs.observe(r));
+
+/* ========= filme Lévora em destaque ========= */
+(() => {
+  const v = document.getElementById('filmeVideo'), tela = v.closest('.filme-tela'), bot = document.getElementById('filmeSom'), barra = document.getElementById('filmeBarra');
+  let pausou = false;
+  const rotulo = () => bot.querySelector('span').textContent = v.muted ? 'Assistir com som' : 'Tirar o som';
+  v.addEventListener('play', () => tela.classList.add('tocando'));
+  v.addEventListener('pause', () => tela.classList.remove('tocando'));
+  v.addEventListener('timeupdate', () => barra.style.width = (v.currentTime / v.duration * 100 || 0) + '%');
+  tela.addEventListener('click', () => { pausou = !v.paused; v.paused ? v.play() : v.pause(); });
+  bot.addEventListener('click', () => {
+    if (v.muted) { v.muted = false; if (v.currentTime > 3) v.currentTime = 0; } else v.muted = true;
+    pausou = false; v.play().catch(() => {}); rotulo();
+  });
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !pausou) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause();
+  }), { threshold: .5 }).observe(tela);
+})();
 
 /* ========= procedimentos ========= */
 const PROCS = [
