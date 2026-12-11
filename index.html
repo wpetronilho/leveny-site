@@ -242,6 +242,25 @@
   .proc .min{font-size:11px;letter-spacing:.14em;color:var(--rose-d);white-space:nowrap}
   .proc p{font-size:13.5px;line-height:1.6;color:var(--cacau-l);margin-top:8px}
 
+  /* ---------- vídeos ---------- */
+  .videos-sec{background:radial-gradient(ellipse at 90% 0%,#FBE3D7 0%,transparent 50%),var(--blush)}
+  .reels{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+  .reel{scroll-snap-align:start;margin:0}
+  .reel .tela{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--noite);cursor:pointer;box-shadow:0 30px 60px -34px rgba(74,44,35,.6);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+  .reel .tela:hover{transform:translateY(-6px);box-shadow:0 40px 70px -34px rgba(74,44,35,.75)}
+  .reel video{width:100%;height:100%;object-fit:cover;display:block}
+  .reel .play{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s;pointer-events:none}
+  .reel .play i{width:56px;height:56px;border-radius:50%;background:rgba(252,247,243,.85);backdrop-filter:blur(6px);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .reel .play i::before{content:"";border-left:15px solid var(--rose-d);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+  .reel.tocando .play{opacity:0}
+  .reel .som{position:absolute;top:10px;right:10px;z-index:2;border:0;cursor:pointer;font-size:15px;width:36px;height:36px;border-radius:50%;background:rgba(20,11,9,.6);backdrop-filter:blur(6px)}
+  .reel .selo-filme{position:absolute;top:12px;left:12px;z-index:2;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#2a160f;background:var(--ouro);padding:7px 11px;border-radius:999px}
+  .reel figcaption{padding:14px 4px 0}
+  .reel figcaption b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;color:var(--cacau)}
+  .reel figcaption span{font-size:12.5px;line-height:1.5;color:var(--cacau-l)}
+  @media (min-width:1100px){ .reels{grid-auto-columns:minmax(0,1fr);overflow:visible} }
+  @media (max-width:820px){ .reels{grid-auto-columns:62%;margin:0 -6vw;padding:6px 6vw 18px;scroll-padding:0 6vw} }
+
   /* ---------- experiência (ritual spa) ---------- */
   .escuro-sec{position:relative;z-index:3;background:var(--noite);color:var(--ink);overflow:hidden}
   .escuro-sec::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(circle,rgba(212,149,119,.18),transparent 60%);pointer-events:none}
@@ -371,6 +390,7 @@
     <a href="#protocolos">Protocolos</a>
     <a href="#ritual">Monte seu ritual</a>
     <a href="#procedimentos">Procedimentos</a>
+    <a href="#videos">Vídeos</a>
     <a href="#experiencia">Experiência</a>
     <a href="#historia">Nossa história</a>
     <a href="#contato">Contato</a>
@@ -657,6 +677,21 @@
   </div>
 </section>
 
+<!-- ===================== VÍDEOS ===================== -->
+<section class="claro-sec videos-sec" id="videos">
+  <div class="secao">
+    <div class="cabeca revela">
+      <div>
+        <div class="olho">Na prática</div>
+        <h2>A Leveny <em>de perto.</em></h2>
+        <p class="lead">Um pouco do nosso dia a dia: cada etapa feita com calma, técnica e carinho. Toque em um vídeo para pausar ou continuar.</p>
+      </div>
+      <a class="btn vazado" data-zap="Olá, Leveny! Vi os vídeos no site e quero agendar uma avaliação." href="#" target="_blank" rel="noopener">Quero viver isso</a>
+    </div>
+    <div class="reels revela" id="reels"></div>
+  </div>
+</section>
+
 <!-- ===================== EXPERIÊNCIA ===================== -->
 <section class="escuro-sec" id="experiencia">
   <div class="secao">
@@ -896,6 +931,39 @@ function abrirProtocolo(k) {
 }
 janela.addEventListener('click', e => { if (e.target === janela) janela.close(); });
 janela.addEventListener('close', () => clearInterval(janela._t));
+
+/* ========= vídeos ========= */
+const VIDEOS = [
+  ['levora-filme', 'Filme Lévora', 'A linha de protocolos criada pela Leveny.', true],
+  ['tecnologia', 'Máscara e tecnologia', 'Ativos, aparelho e o viço no final.'],
+  ['ativos', 'Ativos sob medida', 'Aplicados um a um, conforme a sua pele.'],
+  ['luz', 'Tecnologia de luz', 'Conforto do começo ao fim da sessão.'],
+  ['limpeza', 'Higienização', 'O primeiro passo de todo protocolo.'],
+  ['massagem', 'Massagem facial', 'Um toque que relaxa e prepara a pele.'],
+];
+const reels = document.getElementById('reels');
+reels.innerHTML = VIDEOS.map(([k, t, d, filme]) => `
+  <figure class="reel">
+    <div class="tela">
+      <video muted loop playsinline preload="none" poster="videos/${k}.jpg" src="videos/${k}.mp4" aria-label="${t}"></video>
+      ${filme ? '<span class="selo-filme">Filme</span><button class="som" type="button" aria-label="Ligar ou desligar o som">🔇</button>' : ''}
+      <span class="play"><i></i></span>
+    </div>
+    <figcaption><b>${t}</b><span>${d}</span></figcaption>
+  </figure>`).join('');
+reels.querySelectorAll('.reel').forEach(r => {
+  const v = r.querySelector('video'), som = r.querySelector('.som');
+  v.addEventListener('play', () => r.classList.add('tocando'));
+  v.addEventListener('pause', () => r.classList.remove('tocando'));
+  r.querySelector('.tela').addEventListener('click', e => { if (e.target === som) return; r.dataset.pausou = v.paused ? '' : '1'; v.paused ? v.play() : v.pause(); });
+  if (som) som.addEventListener('click', () => { v.muted = !v.muted; som.textContent = v.muted ? '🔇' : '🔊'; if (v.paused) v.play(); });
+});
+// tocam sozinhos (sem som) quando aparecem na tela e param quando saem
+const vidObs = new IntersectionObserver(es => es.forEach(e => {
+  const r = e.target, v = r.querySelector('video');
+  if (e.isIntersecting && !r.dataset.pausou) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause();
+}), { threshold: .55 });
+reels.querySelectorAll('.reel').forEach(r => vidObs.observe(r));
 
 /* ========= procedimentos ========= */
 const PROCS = [
