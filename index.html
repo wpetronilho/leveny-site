@@ -248,6 +248,32 @@
   .respiro .fala{position:absolute;bottom:-44px;left:0;right:0;text-align:center;font-family:var(--serif);font-size:26px;font-style:italic;color:var(--rose-l);min-height:32px}
   .respiro .num{position:absolute;font-family:var(--serif);font-size:44px;color:#2a160f;pointer-events:none}
 
+  /* ---------- a fundadora ---------- */
+  .historia-sec{background:radial-gradient(ellipse at 0% 20%,#FBE3D7 0%,transparent 50%),radial-gradient(ellipse at 100% 90%,#F3D8CB 0%,transparent 45%),var(--blush)}
+  .historia{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+  .retrato{position:relative;max-width:460px;margin:0 auto;width:100%}
+  .retrato .moldura{position:relative;border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 100px -50px rgba(74,44,35,.65);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .retrato .moldura img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .retrato:hover .moldura img{transform:scale(1.08)}
+  .retrato .moldura::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,236,226,.35) 50%,rgba(255,255,255,0) 65%);background-size:250% 100%;background-position:120% 0;transition:background-position 1.4s ease;pointer-events:none}
+  .retrato:hover .moldura::after{background-position:-40% 0}
+  .retrato .aro{position:absolute;inset:-16px -16px -16px -16px;border-radius:999px 999px 36px 36px;pointer-events:none;padding:1.5px;background:var(--ouro);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.85}
+  .retrato .ass{position:absolute;left:-18px;bottom:34px;background:rgba(252,247,243,.92);backdrop-filter:blur(8px);border-radius:18px;padding:14px 22px 12px;box-shadow:0 20px 50px -24px rgba(74,44,35,.55)}
+  .retrato .ass span{display:block;font-family:var(--script);font-size:38px;line-height:1;color:var(--rose-d)}
+  .retrato .ass small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--cacau-l)}
+  .historia .lead{max-width:560px}
+  .historia .lead + .lead{margin-top:16px}
+  .quem{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:22px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--rose-d)}
+  .quem span:not(:last-child)::after{content:"·";margin-left:14px;font-style:normal;color:var(--rose)}
+  .citacao{position:relative;margin:34px 0 8px;padding:6px 0 6px 30px;border-left:1px solid var(--rose);font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.3vw,31px);line-height:1.25;color:var(--cacau);max-width:560px}
+  .citacao::before{content:"“";position:absolute;left:-8px;top:-34px;font-size:90px;line-height:1;color:var(--rose-l);font-style:normal}
+  .marcos{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;max-width:600px}
+  .marcos div{position:relative;padding-top:22px;font-size:12.5px;line-height:1.4;color:var(--cacau-l)}
+  .marcos div::before{content:"";position:absolute;top:5px;left:0;right:0;height:1px;background:var(--linha-c)}
+  .marcos div::after{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border-radius:50%;background:var(--blush);box-shadow:inset 0 0 0 1.5px var(--rose)}
+  .marcos div:last-child::after{background:var(--ouro);box-shadow:0 0 0 4px rgba(212,149,119,.2)}
+  .marcos b{display:block;font-family:var(--serif);font-size:20px;font-weight:500;color:var(--cacau);margin-bottom:2px}
+
   /* ---------- contato ---------- */
   .contato{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:stretch}
   .cartao-zap{border-radius:30px;padding:48px;background:var(--noite);color:var(--ink);position:relative;overflow:hidden}
@@ -278,7 +304,9 @@
 
   /* ---------- celular ---------- */
   @media (max-width:980px){
-    .sim,.resultado.on,.jan,.contato,.pausa{grid-template-columns:1fr}
+    .sim,.resultado.on,.jan,.contato,.pausa,.historia{grid-template-columns:1fr}
+    .historia{gap:70px}
+    .retrato{max-width:380px}
     .palco{min-height:400px;order:-1}
     .ritual{grid-template-columns:1fr 1fr}
     .jan img{max-height:46vh}
@@ -302,6 +330,9 @@
     .abas button{padding:9px 13px;font-size:12px}
     .painel::before{inset:-60px -6vw}
     header .btn.peq{padding:10px 14px}
+    .marcos{grid-template-columns:1fr 1fr;row-gap:22px}
+    .retrato .ass{left:-6px;bottom:22px}
+    .retrato .aro{inset:-10px}
   }
   @media (prefers-reduced-motion:reduce){ *{animation-duration:.01s!important;transition-duration:.2s!important} }
 </style>
@@ -327,6 +358,7 @@
     <a href="#ritual">Monte seu ritual</a>
     <a href="#procedimentos">Procedimentos</a>
     <a href="#experiencia">Experiência</a>
+    <a href="#historia">Nossa história</a>
     <a href="#contato">Contato</a>
   </nav>
   <a class="btn peq" data-zap="Olá, Leveny! Vim pelo site e gostaria de agendar uma avaliação." href="#" target="_blank" rel="noopener">
@@ -642,6 +674,35 @@
         <span class="bola" id="bola"></span>
         <span class="num" id="numResp"></span>
         <span class="fala" id="falaResp">toque para começar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== A FUNDADORA ===================== -->
+<section class="claro-sec historia-sec" id="historia">
+  <div class="secao">
+    <div class="historia">
+      <figure class="retrato revela">
+        <span class="aro" aria-hidden="true"></span>
+        <div class="moldura"><img src="img/patricia.jpg" alt="Patricia Batista, fundadora da Leveny Spa, sentada em uma poltrona" loading="lazy"></div>
+        <figcaption class="ass"><span>Patricia Batista</span><small>Fundadora da Leveny</small></figcaption>
+      </figure>
+      <div class="revela">
+        <div class="olho">Como nasceu a Leveny</div>
+        <h2>Tudo começou <em>com um espelho.</em></h2>
+        <div class="quem"><span>Esposa</span><span>mãe</span><span>avó</span><span>cristã</span><span>advogada</span><span>empreendedora</span><span>eterna estudante</span></div>
+        <p class="lead">Meu nome é <strong>Patricia Batista</strong>. Construí minha trajetória no Direito, mas o cuidado com as pessoas e com a saúde sempre esteve perto do meu coração.</p>
+        <p class="lead">Foi na pandemia, em meio a tantas crises, que encontrei na estética um cuidado que me fez bem por dentro e por fora. Nunca esqueci o quanto foi importante me sentir acolhida naquela fase. Dali nasceu a vontade de abrir um espaço onde outras mulheres também pudessem se sentir assim.</p>
+        <blockquote class="citacao">Eu queria que cada mulher, ao se olhar no espelho, reconhecesse o que há de melhor em si.</blockquote>
+        <p class="lead">No começo, esse espaço se chamaria <strong>The Mirror</strong>. A imagem do espelho chegou em um sonho e ficou comigo, porque a forma como nos enxergamos muda quando nos sentimos cuidadas.</p>
+        <p class="lead">Assim nasceu a Leveny. O que me move até hoje é oferecer a cada mulher o mesmo acolhimento que fez diferença para mim: <strong>um momento para cuidar de si e se sentir bem com quem é.</strong></p>
+        <div class="marcos">
+          <div><b>Direito</b>uma carreira construída</div>
+          <div><b>A virada</b>o cuidado na pandemia</div>
+          <div><b>O sonho</b>a imagem do espelho</div>
+          <div><b>Leveny</b>um espaço para você</div>
+        </div>
       </div>
     </div>
   </div>
