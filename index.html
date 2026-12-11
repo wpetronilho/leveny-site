@@ -243,7 +243,7 @@
   .proc p{font-size:13.5px;line-height:1.6;color:var(--cacau-l);margin-top:8px}
 
   /* ---------- filme Lévora (destaque) ---------- */
-  .filme{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;margin-bottom:110px;padding:64px 64px 64px 70px;border-radius:36px;background:radial-gradient(ellipse at 78% 45%,rgba(212,149,119,.3),transparent 55%),radial-gradient(ellipse at 0% 100%,#F6DDCF,transparent 60%),#FFFCFA;color:var(--ink);overflow:hidden;box-shadow:0 60px 120px -70px rgba(74,44,35,.55)}
+  .filme{position:relative;display:grid;grid-template-columns:.78fr 1.22fr;gap:56px;align-items:center;margin-bottom:110px;padding:64px 64px 64px 70px;border-radius:36px;background:radial-gradient(ellipse at 78% 45%,rgba(212,149,119,.3),transparent 55%),radial-gradient(ellipse at 0% 100%,#F6DDCF,transparent 60%),#FFFCFA;color:var(--ink);overflow:hidden;box-shadow:0 60px 120px -70px rgba(74,44,35,.55)}
   .filme::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--ouro);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
   .filme .olho{color:var(--rose-l)}
     .filme .lead{color:var(--muted)}
@@ -251,17 +251,17 @@
   .filme-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
   .filme-tags span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-d);padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linha)}
   .filme .btn.vazado{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--linha)}
-  .filme-tela{position:relative;width:min(100%,340px);justify-self:center}
-  .filme-tela .moldura{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 0 90px rgba(212,149,119,.4),0 40px 80px -36px rgba(74,44,35,.7)}
+  .filme-tela{position:relative;width:100%}
+  .filme-tela .moldura{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 0 90px rgba(212,149,119,.4),0 40px 80px -36px rgba(74,44,35,.7)}
   .filme-tela video{width:100%;height:100%;object-fit:cover;display:block}
-  .filme-tela .aro{position:absolute;inset:-14px;border-radius:40px;padding:1.5px;background:var(--ouro);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8;pointer-events:none}
+  .filme-tela .aro{position:absolute;inset:-12px;border-radius:32px;padding:1.5px;background:var(--ouro);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8;pointer-events:none}
   .filme-tela .play{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s;pointer-events:none}
   .filme-tela .play i{width:74px;height:74px;border-radius:50%;background:rgba(252,247,243,.9);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(240,194,171,.18),0 14px 40px rgba(0,0,0,.4)}
   .filme-tela .play i::before{content:"";border-left:20px solid var(--rose-d);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
   .filme-tela.tocando .play{opacity:0}
   .filme-tela .barra{position:absolute;left:18px;right:18px;bottom:16px;height:2px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
   .filme-tela .barra i{display:block;height:100%;width:0;background:var(--ouro)}
-  @media (max-width:980px){ .filme{grid-template-columns:1fr;padding:40px 26px 46px;gap:50px;margin-bottom:80px} .filme-tela{width:min(78%,320px)} }
+  @media (max-width:980px){ .filme{grid-template-columns:1fr;padding:40px 26px 46px;gap:50px;margin-bottom:80px} .filme-tela{width:100%} }
 
   /* ---------- vídeos ---------- */
   .videos-sec{background:radial-gradient(ellipse at 90% 0%,#FBE3D7 0%,transparent 50%),var(--blush)}
@@ -482,10 +482,10 @@
   <div class="secao">
     <div class="filme revela" id="filme">
       <div class="filme-txt">
-        <div class="olho">O filme Lévora</div>
-        <h2>A evolução <em>do cuidado.</em></h2>
-        <p class="script filme-frase">da pele ao espelho</p>
-        <p class="lead">Uma linha de protocolos enzimáticos e regenerativos pensada para cada fase da sua pele e do seu corpo. Dê o play, de preferência com som, e conheça a Lévora em um minuto.</p>
+        <div class="olho">Método Lévora</div>
+        <h2>Lévora <em>by Leveny.</em></h2>
+        <p class="script filme-frase">a evolução do cuidado</p>
+        <p class="lead">Protocolos enzimáticos e regenerativos que unem ciência e cuidado: do DNA da pele ao reflexo no espelho. Dê o play, de preferência com som, e conheça o método.</p>
         <div class="filme-tags"><span>Facial</span><span>Corporal</span><span>Bem-estar</span><span>Sem agulhas</span></div>
         <div class="acoes">
           <button class="btn" id="filmeSom" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Assistir com som</span></button>
@@ -495,7 +495,7 @@
       <div class="filme-tela">
         <span class="aro" aria-hidden="true"></span>
         <div class="moldura">
-          <video id="filmeVideo" muted loop playsinline preload="none" poster="videos/levora-evolucao.jpg" src="videos/levora-evolucao.mp4" aria-label="Filme Lévora, a evolução do cuidado"></video>
+          <video id="filmeVideo" muted loop playsinline preload="none" poster="videos/metodo-levora.jpg" src="videos/metodo-levora.mp4" aria-label="Método Lévora, filme da Leveny"></video>
           <span class="play"><i></i></span>
           <span class="barra"><i id="filmeBarra"></i></span>
         </div>
@@ -503,7 +503,7 @@
     </div>
     <div class="cabeca revela">
       <div>
-        <div class="olho">Linha exclusiva</div>
+        <div class="olho">Linha exclusiva · Lévora by Leveny</div>
         <h2>Protocolos <em>Lévora</em></h2>
         <p class="lead">Treze caminhos de cuidado criados pela Leveny. Toque em um para ver para que serve e o que ele reúne.</p>
       </div>
@@ -849,20 +849,20 @@ document.querySelectorAll('[data-zap]').forEach(a => a.href = linkZap(a.dataset.
 
 // eixos do radar: hidratação, luminosidade, firmeza, textura, contorno, relaxamento
 const P = {
-  regard:   {nome:'Lévora Regard',  tipo:'facial',   frase:'Cuidado delicado para o olhar.', desc:'Hidratação e cuidado da aparência de olheiras, bolsas e linhas finas ao redor dos olhos.', reune:'Regard', ses:'6 sessões', dur:'~1h30', freq:'semanal', home:'hidratante para a área dos olhos', eixo:[3,2,2,1,0,1]},
-  origem:   {nome:'Lévora Origem',  tipo:'facial',   frase:'Renovação e luminosidade.', desc:'Cuidado facial para a textura, a maciez e o viço. Reúne o Lumi, a nossa "pele de vidro": foco em manchas, melasma, hidratação e brilho.', reune:'Origem + Lumi', ses:'6 sessões', dur:'~2h', freq:'semanal ou quinzenal', home:'Time Skin Exo (noite) e Bio Zyme Complex (dia)', eixo:[3,3,1,2,0,0]},
-  restore:  {nome:'Lévora Restore', tipo:'facial',   frase:'Hidratação, proteção e conforto.', desc:'Cuidado da barreira da pele, com atenção ao ressecamento, à sensibilidade e à vermelhidão (rosácea), sem agredir.', reune:'Restore + Calme', ses:'6 semanas', dur:'~2h', freq:'semanal', home:'Skin Zyme Ox e máscara revitalizante', eixo:[3,1,1,2,0,1]},
-  eternal:  {nome:'Lévora Eternal', tipo:'facial',   frase:'Sua essência permanece.', desc:'Cuidado facial da aparência das linhas, da firmeza e da vitalidade da pele, incluindo pescoço e papada.', reune:'Eternal + Black', ses:'8 sessões', dur:'~2h', freq:'semanal', home:'Skin Zyme Retinol e Hydra Face', eixo:[2,2,3,2,1,0]},
+  regard:   {nome:'Lévora Regard',  tipo:'facial',   frase:'Cuidado delicado para o olhar.', desc:'Hidratação e cuidado da aparência de olheiras, bolsas e linhas finas.', reune:'Regard', ses:'6 sessões', dur:'~1h30', freq:'semanal', home:'hidratante para a área dos olhos', eixo:[3,2,2,1,0,1]},
+  origem:   {nome:'Lévora Origem',  tipo:'facial',   frase:'Renovação e luminosidade.', desc:'Cuidado facial para melhorar a aparência da textura, da maciez e do viço.', reune:'Origem + Lumi', ses:'6 sessões', dur:'~2h', freq:'semanal ou quinzenal', home:'Time Skin Exo (noite) e Bio Zyme Complex (dia)', eixo:[3,3,1,2,0,0]},
+  restore:  {nome:'Lévora Restore', tipo:'facial',   frase:'Hidratação, proteção e conforto.', desc:'Cuidado da barreira da pele, com atenção ao ressecamento e à sensibilidade.', reune:'Restore + Calme', ses:'6 semanas', dur:'~2h', freq:'semanal', home:'Skin Zyme Ox e máscara revitalizante', eixo:[3,1,1,2,0,1]},
+  eternal:  {nome:'Lévora Eternal', tipo:'facial',   frase:'Sua essência permanece.', desc:'Cuidado facial da aparência das linhas, da firmeza e da vitalidade da pele.', reune:'Eternal + Black', ses:'8 sessões', dur:'~2h', freq:'semanal', home:'Skin Zyme Retinol e Hydra Face', eixo:[2,2,3,2,1,0]},
   follicle: {nome:'Lévora Follicle',tipo:'facial',   frase:'O cuidado começa na raiz.', desc:'Cuidado do couro cabeludo, equilíbrio da oleosidade e melhora da aparência dos fios.', reune:'Follicle Detox + Follicle Crescimento', ses:'conforme avaliação', dur:'~1h', freq:'semanal', home:'rotina capilar indicada na avaliação', eixo:[2,1,1,2,0,1]},
   balance:  {nome:'Lévora Balance', tipo:'facial',   frase:'Pele limpa, leve e equilibrada.', desc:'Limpeza de pele enzimática, com opção de extração sem dor, e cuidado para acne e oleosidade (Balance Corp).', reune:'Balance + Balance Corp', ses:'6 semanas', dur:'~1h30', freq:'semanal ou quinzenal', home:'sabonete enzimático e Zyme Control', eixo:[1,2,0,3,0,0], foto:'img/logo-claro.jpg'},
-  tonus:    {nome:'Lévora Tônus',   tipo:'corporal', frase:'Cuidado que acompanha sua transformação.', desc:'Cuidado corporal voltado à aparência da firmeza e da elasticidade da pele, ideal no pós-emagrecimento.', reune:'Tônus + Shape Pós-Emagrecimento', ses:'12 sessões', dur:'~2h', freq:'semanal', home:'Hydra Corpore dia e noite', eixo:[2,0,3,2,2,0]},
-  stretch:  {nome:'Lévora Stretch', tipo:'corporal', frase:'Atenção à história da pele.', desc:'Hidratação e cuidado da textura corporal e da aparência de estrias e cicatrizes.', reune:'Stretch + Balance Corp', ses:'6 semanas', dur:'~2h', freq:'semanal', home:'Hydra Corpore dia e noite', eixo:[3,1,1,3,0,0]},
-  sculpt:   {nome:'Lévora Sculpt',  tipo:'corporal', frase:'Contorno corporal personalizado.', desc:'Cuidado estético do contorno e de áreas com gordura localizada. Pode somar radiofrequência, criolipólise ou endermologia.', reune:'Sculpt + Slim + Shape', ses:'12 sessões', dur:'~2h', freq:'semanal', home:'Lipozyme diário', eixo:[0,0,2,1,3,0]},
+  tonus:    {nome:'Lévora Tônus',   tipo:'corporal', frase:'Cuidado que acompanha sua transformação.', desc:'Cuidado corporal voltado à aparência da firmeza e da elasticidade da pele.', reune:'Tônus + Shape Pós-Emagrecimento', ses:'12 sessões', dur:'~2h', freq:'semanal', home:'Hydra Corpore dia e noite', eixo:[2,0,3,2,2,0]},
+  stretch:  {nome:'Lévora Stretch', tipo:'corporal', frase:'Atenção à história da pele.', desc:'Hidratação e cuidado da textura corporal e da aparência das estrias.', reune:'Stretch + Balance Corp', ses:'6 semanas', dur:'~2h', freq:'semanal', home:'Hydra Corpore dia e noite', eixo:[3,1,1,3,0,0]},
+  sculpt:   {nome:'Lévora Sculpt',  tipo:'corporal', frase:'Contorno corporal personalizado.', desc:'Cuidado estético do contorno e de áreas com gordura localizada.', reune:'Sculpt + Slim + Shape', ses:'12 sessões', dur:'~2h', freq:'semanal', home:'Lipozyme diário', eixo:[0,0,2,1,3,0]},
   cell:     {nome:'Lévora Cell',    tipo:'corporal', frase:'Cuidado da textura corporal.', desc:'Cuidado direcionado à aparência da celulite e das irregularidades da pele.', reune:'Cell', ses:'10 sessões', dur:'~1h30', freq:'semanal', home:'hidratação diária e mais água', eixo:[1,0,2,3,2,0]},
   recovery: {nome:'Lévora Recovery',tipo:'corporal', frase:'Acolhimento em cada etapa.', desc:'Cuidado estético complementar após procedimentos, conforme avaliação e orientações do profissional responsável.', reune:'Recovery', ses:'conforme avaliação', dur:'~1h', freq:'conforme orientação', home:'orientações do seu profissional', eixo:[2,0,1,1,1,3]},
-  lympha:   {nome:'Lévora Lympha',  tipo:'corporal', frase:'Leveza e conforto para o corpo.', desc:'Drenagem e cuidado da sensação de inchaço e peso corporal. Ótimo para pernas cansadas.', reune:'Lympha + Circula + Detox', ses:'8 a 10 sessões', dur:'~1h', freq:'1 a 2x por semana', home:'mais água e pernas para cima no fim do dia', eixo:[1,0,1,1,2,3]},
-  spa:      {nome:'Lévora Spa',     tipo:'bem-estar',frase:'Tempo para receber cuidado.', desc:'Massagens e rituais personalizados para relaxamento e bem-estar: escalda-pés, banheira, pedras quentes ou ventosas e chá.', reune:'Balance Body + Spa', ses:'1 experiência', dur:'~2h', freq:'sempre que precisar', home:'um momento de pausa por dia', eixo:[2,1,0,1,0,3]},
-  signature:{nome:'Lévora Signature',tipo:'bem-estar',frase:'A experiência exclusiva Leveny.', desc:'Composição sob medida que integra cuidados faciais, corporais e de bem-estar. Perfeito para presentear.', reune:'Signature Personalizado + Platinum + Royal', ses:'1 dia especial', dur:'meio período', freq:'datas especiais', home:'kit de cuidados indicado', eixo:[3,3,2,2,1,3]},
+  lympha:   {nome:'Lévora Lympha',  tipo:'corporal', frase:'Leveza e conforto para o corpo.', desc:'Drenagem e cuidado da sensação de inchaço e peso corporal.', reune:'Lympha + Circula + Detox', ses:'8 a 10 sessões', dur:'~1h', freq:'1 a 2x por semana', home:'mais água e pernas para cima no fim do dia', eixo:[1,0,1,1,2,3]},
+  spa:      {nome:'Lévora Spa',     tipo:'bem-estar',frase:'Tempo para receber cuidado.', desc:'Massagens e rituais personalizados para relaxamento e bem-estar.', reune:'Balance Body + Spa', ses:'1 experiência', dur:'~2h', freq:'sempre que precisar', home:'um momento de pausa por dia', eixo:[2,1,0,1,0,3]},
+  signature:{nome:'Lévora Signature',tipo:'bem-estar',frase:'A experiência exclusiva Leveny.', desc:'Composição sob medida que integra cuidados faciais, corporais e bem-estar.', reune:'Signature Personalizado + Platinum + Royal', ses:'1 dia especial', dur:'meio período', freq:'datas especiais', home:'kit de cuidados indicado', eixo:[3,3,2,2,1,3]},
 };
 const foto = k => P[k].foto || `img/levora-${k}.jpg`;
 const ORDEM = ['regard','origem','restore','eternal','follicle','tonus','stretch','sculpt','cell','recovery','lympha','spa','signature'];
